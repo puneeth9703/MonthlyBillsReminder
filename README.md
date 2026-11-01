@@ -83,3 +83,8 @@ The launcher and in-app logo now use the minimal rounded purple receipt/rupee/be
 
 ## APK filename
 The GitHub Actions build renames the compiled debug APK to `BillMate.apk` and uploads it inside the `BillMate-APK` artifact ZIP. This changes only the filename, not the app ID, signing, or installed app name.
+
+
+### Pixel 4a / Pixel 10a responsive layout update
+
+The WebView now respects CSS viewport sizing consistently. Bill rows use a grid that rearranges on narrow viewports; tabs, dialogs, sidebar, headers and settings respect available width and safe-area insets. If the display still looks wrong, confirm that the installed APK is the newly built version and send a screenshot with Android Display size and Font size settings.
