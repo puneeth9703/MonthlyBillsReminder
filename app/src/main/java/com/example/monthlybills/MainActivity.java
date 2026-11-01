@@ -7,6 +7,10 @@ import android.content.pm.PackageManager;
 import android.os.*;
 import android.webkit.*;
 import android.widget.Toast;
+import android.graphics.Color;
+import android.view.View;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
@@ -20,11 +24,37 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(0xff17365d);
+        // Android 15+ forces edge-to-edge for targetSdk 35. Reserve real system-bar
+        // insets in the native container so WebView never draws under the clock,
+        // camera cutout, gesture bar, or side cutouts in landscape.
+        if (Build.VERSION.SDK_INT < 35) {
+            getWindow().setStatusBarColor(0xff17365d);
+            getWindow().setNavigationBarColor(Color.BLACK);
+        }
+        getWindow().getDecorView().setSystemUiVisibility(0);
         ReminderReceiver.createChannel(this);
         getSharedPreferences("data", MODE_PRIVATE).edit().putBoolean("enabled", true).apply();
+        FrameLayout content = new FrameLayout(this);
+        content.setBackgroundColor(0xff17365d);
         web = new WebView(this);
-        setContentView(web);
+        web.setBackgroundColor(0xfff4f6fa);
+        content.addView(web, new FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(content);
+        // Padding on the container, not the WebView, keeps the viewport and
+        // fixed-position dialogs/drawers within the safe content rectangle.
+        if (Build.VERSION.SDK_INT >= 30) {
+            content.setOnApplyWindowInsetsListener((view, insets) -> {
+                android.graphics.Insets bars = insets.getInsets(
+                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                return insets;
+            });
+            content.requestApplyInsets();
+        } else {
+            content.setFitsSystemWindows(true);
+        }
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         // Respect the viewport meta tag and use CSS pixels consistently across devices.

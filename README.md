@@ -88,3 +88,10 @@ The GitHub Actions build renames the compiled debug APK to `BillMate.apk` and up
 ### Pixel 4a / Pixel 10a responsive layout update
 
 The WebView now respects CSS viewport sizing consistently. Bill rows use a grid that rearranges on narrow viewports; tabs, dialogs, sidebar, headers and settings respect available width and safe-area insets. If the display still looks wrong, confirm that the installed APK is the newly built version and send a screenshot with Android Display size and Font size settings.
+
+
+## Android 15 / Pixel 10a display fix
+
+This version handles Android 15+ edge-to-edge system bars in `MainActivity.java` using a native `FrameLayout` and `WindowInsets`. The WebView is laid out *inside* the status bar, camera cutout, and navigation bar safe area. CSS is then sized to the actual available viewport. No changes to package ID, signing key configuration, or bill storage are required.
+
+**Test:** On a Pixel 10a, verify the status bar no longer overlaps the BillMate header, open the sidebar and bill dialog, rotate the device, and try increased Display size / Font size. The build has not been verified on a physical phone.
