@@ -1,12 +1,17 @@
-# Monthly Bills — Android app
-This is an Android Studio source project, **not a prebuilt APK**.
-## Build and install
-1. Install Android Studio (recent version, with Android SDK 35).
-2. Open the `MonthlyBillsAndroid` folder, wait for Gradle sync.
-3. Connect Android phone with USB debugging enabled and press Run; alternatively Build > Build APK(s), then transfer and install the generated `app-debug.apk` (allow installation from that source).
-4. Open the app, add bills, tap 🔔 Alerts, and allow notifications.
-5. Android Settings > Apps > Monthly Bills > Notifications: enable. Battery settings: choose Unrestricted if available for more reliable alarms.
-## Behavior
-The app sends a local Android notification **approximately 9 AM each day** listing all unpaid bills for the current month. Swiping a bill marks it paid; the reminder omits it. On the first day of a new month the same recurring bills become unpaid again. No cloud server needed.
-## Caveats
-Android Doze, manufacturer battery optimization and notification permissions can delay/suppress alerts. This uses inexact alarms, so 9 AM is not guaranteed. Uninstalling or clearing app storage deletes saved bills. Existing browser-PWA data is not automatically migrated into this native app.
+# BillMate — Bill Reminder & Tracker
+
+Android Java/WebView app with swipe-to-pay, recurring monthly bills, and local daily notifications at approximately 9 AM.
+
+## GitHub Actions build
+Upload the **contents** of this folder to the root of your GitHub repository (including `.github/workflows/build-apk.yml`). Commit to `main` to trigger the build, or use Actions > Build BillMate APK > Run workflow. Download the `BillMate-Android-APK` artifact, extract `app-debug.apk`, and install it on your phone.
+
+## Enable reminders
+Open BillMate, add bills, tap **Alerts**, and grant notification permission. Android battery optimizations may delay reminders.
+
+## Branding
+`app/src/main/assets/billmate-branding.png` is the full brand artwork.
+`app/src/main/assets/billmate-icon.png` is the cropped icon displayed in the app.
+`app/src/main/res/mipmap-*/ic_launcher.png` provides Android launcher icons.
+
+## Notes
+This is source code, not a compiled APK. No Android build was executed here. The project keeps its original application ID to allow upgrades over previous builds; existing data should be backed up before reinstalling. 
