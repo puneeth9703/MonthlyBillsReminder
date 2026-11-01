@@ -1,9 +1,56 @@
+# BillMate — Permanent APK Signing
+
+This source ZIP retains the BillMate app, rounded logo, reminders, backup/restore and `BillMate.apk` output. **You must configure your own permanent signing key once.** The ZIP intentionally contains no private key.
+
+## One-time setup (Windows / GitHub)
+
+1. Install Java JDK 17 or later on your computer (or use an existing JDK). Open PowerShell in a private folder **outside your GitHub repository** and run:
+
+   ```powershell
+   keytool -genkeypair -v -keystore billmate-release.jks -storetype PKCS12 -alias billmate -keyalg RSA -keysize 3072 -validity 10000
+   ```
+
+   Choose and save the keystore password. For simplest setup use the same password for the key (PKCS12 generally uses the store password). Keep `billmate-release.jks` and passwords securely backed up **outside GitHub**. If lost, you cannot sign compatible updates with this identity.
+
+2. In PowerShell, from the folder containing your `.jks`, create a single-line Base64 string:
+
+   ```powershell
+   [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path .\billmate-release.jks))) | Set-Clipboard
+   ```
+
+   The encoded key is now on your clipboard. Treat it as sensitive; do not paste it in chats or commit it.
+
+3. Open your GitHub repository → **Settings → Secrets and variables → Actions → New repository secret**. Add these **four** secrets:
+
+   | Secret | Value |
+   | --- | --- |
+   | `BILLMATE_KEYSTORE_BASE64` | Paste Base64 string from clipboard |
+   | `BILLMATE_KEYSTORE_PASSWORD` | Password chosen for the keystore |
+   | `BILLMATE_KEY_ALIAS` | `billmate` |
+   | `BILLMATE_KEY_PASSWORD` | Password for the key (usually same as keystore) |
+
+4. Upload **the contents** of the `BillMateAndroid` folder to your repository, including hidden `.github` directory. Commit to `main`. The workflow builds a **release APK signed with your own key**, names it `BillMate.apk`, and uploads a `BillMate-APK` artifact (ZIP containing the APK). You can also run it via Actions → Build BillMate Signed APK → Run workflow.
+
+## Future updates
+
+Use the **same GitHub Secrets / same `.jks` file** for every build. The workflow uses GitHub's increasing run number as Android `versionCode` and generates `BillMate.apk`. If you move to a new GitHub repository or reset the workflow's run numbering, ensure the next `versionCode` is higher than the one already installed (edit the workflow's `-PbillmateVersionCode` accordingly).
+
+## Important: existing installations
+
+A previously installed APK signed with a **different key** (such as a GitHub Actions debug key) cannot be upgraded in place, even though the package ID remains `com.example.monthlybills`. **First export bills to a file stored outside the app**, then uninstall the old version, install the new signed release, and restore the backup. After this one-time migration, future updates signed with the same key can install over the app without uninstalling. Never uninstall before checking the backup.
+
+## Security
+
+Never add your `.jks` or passwords to the ZIP or GitHub repository. Keep an offline copy of the key and passwords in a secure place. GitHub Secrets are used only during the workflow; the workflow does not upload the key. Do not share your signed key with others.
+
+---
+
 # BillMate — Bill Reminder & Tracker
 
 Android Java/WebView app with swipe-to-pay, recurring monthly bills, and local daily notifications at your selected daily time (9 AM by default).
 
 ## GitHub Actions build
-Upload the **contents** of this folder to the root of your GitHub repository (including `.github/workflows/build-apk.yml`). Commit to `main` to trigger the build, or use Actions > Build BillMate APK > Run workflow. Download the `BillMate-Android-APK` artifact, extract `app-debug.apk`, and install it on your phone.
+Upload the **contents** of this folder to the root of your GitHub repository (including `.github/workflows/build-apk.yml`). Commit to `main` to trigger the build, or use Actions > Build BillMate APK > Run workflow. After configuring signing secrets below, download the `BillMate-APK` artifact, extract `BillMate.apk`, and install it on your phone.
 
 ## Enable reminders
 Open BillMate, add bills, tap **Alerts**, and grant notification permission. Android battery optimizations may delay reminders.

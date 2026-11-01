@@ -1,3 +1,33 @@
 plugins { id 'com.android.application' }
-android { namespace 'com.example.monthlybills'; compileSdk 35
- defaultConfig { applicationId 'com.example.monthlybills'; minSdk 26; targetSdk 35; versionCode 1; versionName '1.0' } }
+
+android {
+    namespace 'com.example.monthlybills'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.example.monthlybills'
+        minSdk 26
+        targetSdk 35
+        versionCode (project.findProperty('billmateVersionCode') ?: '1').toInteger()
+        versionName project.findProperty('billmateVersionName') ?: '1.0'
+    }
+
+    signingConfigs {
+        release {
+            def keyFile = System.getenv('BILLMATE_KEYSTORE_FILE')
+            if (keyFile) {
+                storeFile file(keyFile)
+                storePassword System.getenv('BILLMATE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('BILLMATE_KEY_ALIAS')
+                keyPassword System.getenv('BILLMATE_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+}

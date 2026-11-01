@@ -1,0 +1,9 @@
+# NEVER commit private signing keys or passwords
+*.jks
+*.keystore
+*.p12
+*.pem
+local.properties
+.gradle/
+build/
+**/build/
