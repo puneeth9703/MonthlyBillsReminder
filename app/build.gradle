@@ -8,19 +8,31 @@ android {
         applicationId 'com.example.monthlybills'
         minSdk 26
         targetSdk 35
-        versionCode (project.findProperty('billmateVersionCode') ?: '1').toInteger()
-        versionName project.findProperty('billmateVersionName') ?: '1.0'
+        versionCode Integer.parseInt((project.findProperty('billmateVersionCode') ?: '1').toString())
+        versionName (project.findProperty('billmateVersionName') ?: '1.0').toString()
     }
 
     signingConfigs {
         release {
             def keyFile = System.getenv('BILLMATE_KEYSTORE_FILE')
-            if (keyFile) {
-                storeFile file(keyFile)
-                storePassword System.getenv('BILLMATE_KEYSTORE_PASSWORD')
-                keyAlias System.getenv('BILLMATE_KEY_ALIAS')
-                keyPassword System.getenv('BILLMATE_KEY_PASSWORD')
+            def storePass = System.getenv('BILLMATE_KEYSTORE_PASSWORD')
+            def alias = System.getenv('BILLMATE_KEY_ALIAS')
+            def keyPass = System.getenv('BILLMATE_KEY_PASSWORD')
+
+            if (!keyFile) {
+                throw new GradleException('BILLMATE_KEYSTORE_FILE is missing. Check the GitHub Actions build step.')
             }
+            if (!storePass || !alias || !keyPass) {
+                throw new GradleException('Missing BillMate signing environment variables. Check GitHub Secrets.')
+            }
+            if (!file(keyFile).isFile()) {
+                throw new GradleException('BillMate signing keystore file does not exist at the configured path.')
+            }
+
+            storeFile file(keyFile)
+            storePassword storePass
+            keyAlias alias
+            keyPassword keyPass
         }
     }
 

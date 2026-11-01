@@ -39,17 +39,18 @@ jobs:
       - name: Validate signing secrets
         shell: bash
         env:
-          KEYSTORE_BASE64: ${{ secrets.BILLMATE_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.BILLMATE_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.BILLMATE_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.BILLMATE_KEY_PASSWORD }}
+          BILLMATE_KEYSTORE_BASE64: ${{ secrets.BILLMATE_KEYSTORE_BASE64 }}
+          BILLMATE_KEYSTORE_PASSWORD: ${{ secrets.BILLMATE_KEYSTORE_PASSWORD }}
+          BILLMATE_KEY_ALIAS: ${{ secrets.BILLMATE_KEY_ALIAS }}
+          BILLMATE_KEY_PASSWORD: ${{ secrets.BILLMATE_KEY_PASSWORD }}
         run: |
-          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+          for v in BILLMATE_KEYSTORE_BASE64 BILLMATE_KEYSTORE_PASSWORD BILLMATE_KEY_ALIAS BILLMATE_KEY_PASSWORD; do
             if [ -z "${!v}" ]; then
-              echo "Missing required GitHub Actions secret for $v. See README.md."
+              echo "ERROR: Missing or empty secret: $v"
               exit 1
             fi
           done
+          echo "All signing secrets are present."
 
       - name: Decode signing key
         shell: bash
