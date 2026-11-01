@@ -1,38 +1,115 @@
 package com.example.monthlybills;
-import android.app.*;import android.os.*;import android.Manifest;import android.content.*;import android.content.pm.PackageManager;import android.webkit.*;import android.widget.Toast;
+
+import android.Manifest;
+import android.app.*;
+import android.content.*;
+import android.content.pm.PackageManager;
+import android.os.*;
+import android.webkit.*;
+import android.widget.Toast;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+
 public class MainActivity extends Activity {
- WebView web;
- @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().setStatusBarColor(0xff17365d);web=new WebView(this);setContentView(web);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.addJavascriptInterface(new Bridge(),"Android");web.loadUrl("file:///android_asset/index.html");ReminderReceiver.schedule(this);requestNotificationPermissionOnStart();}
- private void requestNotificationPermissionOnStart(){
-  getSharedPreferences("data",0).edit().putBoolean("enabled",true).apply();
-  if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
-   requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},10);
-  }else{ReminderReceiver.schedule(this);}
- }
- class Bridge{
- @JavascriptInterface public String getSavedData(){
-  android.content.SharedPreferences p=getSharedPreferences("data",0);
-  if(!p.contains("bills"))return "";
-  try {
-   org.json.JSONObject o=new org.json.JSONObject();
-   o.put("bills",new org.json.JSONArray(p.getString("bills","[]")));
-   o.put("paid",new org.json.JSONObject(p.getString("paid","{}")));
-   return o.toString();
-  }catch(Exception e){return "";}
- }
+    private WebView web;
+    private String pendingBackup;
+    private ValueCallback<android.net.Uri[]> fileChooserCallback;
+    private static final int FILE_CHOOSER_REQUEST = 202;
+    private static final int BACKUP_REQUEST = 201;
+    private static final int NOTIFICATION_REQUEST = 10;
 
- @JavascriptInterface public void setReminderTime(int hour,int minute){
-  if(hour<0||hour>23||minute<0||minute>59)return;
-  getSharedPreferences("data",0).edit().putInt("reminder_hour",hour).putInt("reminder_minute",minute).apply();
-  ReminderReceiver.schedule(MainActivity.this);
- }
- @JavascriptInterface public String getReminderTime(){
-  android.content.SharedPreferences p=getSharedPreferences("data",0);
-  return String.format(java.util.Locale.US,"%02d:%02d",p.getInt("reminder_hour",9),p.getInt("reminder_minute",0));
- }
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        getWindow().setStatusBarColor(0xff17365d);
+        ReminderReceiver.createChannel(this);
+        getSharedPreferences("data", MODE_PRIVATE).edit().putBoolean("enabled", true).apply();
+        web = new WebView(this);
+        setContentView(web);
+        web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setDomStorageEnabled(true);
+        web.addJavascriptInterface(new Bridge(), "Android");
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView view, ValueCallback<android.net.Uri[]> callback, FileChooserParams params) {
+                if (fileChooserCallback != null) fileChooserCallback.onReceiveValue(null);
+                fileChooserCallback = callback;
+                try { startActivityForResult(params.createIntent(), FILE_CHOOSER_REQUEST); }
+                catch (Exception e) { fileChooserCallback = null; callback.onReceiveValue(null); return false; }
+                return true;
+            }
+        });
+        web.loadUrl("file:///android_asset/index.html");
+        ReminderReceiver.schedule(this);
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATION_REQUEST);
+        }
+    }
 
- @JavascriptInterface public void sync(String bills,String paid){getSharedPreferences("data",0).edit().putString("bills",bills).putString("paid",paid).apply();ReminderReceiver.schedule(MainActivity.this);}
- @JavascriptInterface public void enableReminders(){runOnUiThread(()->{getSharedPreferences("data",0).edit().putBoolean("enabled",true).apply();if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},10);}else{ReminderReceiver.schedule(MainActivity.this);Toast.makeText(MainActivity.this,"Daily reminders enabled at your selected time",Toast.LENGTH_LONG).show();}});}
- }
- @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);ReminderReceiver.schedule(this);Toast.makeText(this,g.length>0&&g[0]==PackageManager.PERMISSION_GRANTED?"Reminders enabled":"Allow notifications in Android Settings",Toast.LENGTH_LONG).show();}
+    class Bridge {
+        @JavascriptInterface public String getSavedData() {
+            android.content.SharedPreferences p = getSharedPreferences("data", MODE_PRIVATE);
+            if (!p.contains("bills")) return "";
+            try {
+                org.json.JSONObject data = new org.json.JSONObject();
+                data.put("bills", new org.json.JSONArray(p.getString("bills", "[]")));
+                data.put("paid", new org.json.JSONObject(p.getString("paid", "{}")));
+                return data.toString();
+            } catch (Exception e) { return ""; }
+        }
+        @JavascriptInterface public void sync(String bills, String paid) {
+            getSharedPreferences("data", MODE_PRIVATE).edit().putString("bills", bills).putString("paid", paid).apply();
+            ReminderReceiver.schedule(MainActivity.this);
+        }
+        @JavascriptInterface public void setReminderTime(int hour, int minute) {
+            if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return;
+            getSharedPreferences("data", MODE_PRIVATE).edit().putInt("reminder_hour", hour).putInt("reminder_minute", minute).apply();
+            ReminderReceiver.schedule(MainActivity.this);
+        }
+        @JavascriptInterface public String getReminderTime() {
+            android.content.SharedPreferences p = getSharedPreferences("data", MODE_PRIVATE);
+            return String.format(java.util.Locale.US, "%02d:%02d", p.getInt("reminder_hour", 9), p.getInt("reminder_minute", 0));
+        }
+        @JavascriptInterface public void exportBackup(String json) {
+            runOnUiThread(() -> {
+                pendingBackup = json;
+                Intent save = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                save.addCategory(Intent.CATEGORY_OPENABLE);
+                save.setType("application/json");
+                save.putExtra(Intent.EXTRA_TITLE, "BillMate-backup.json");
+                try { startActivityForResult(save, BACKUP_REQUEST); }
+                catch (Exception e) { pendingBackup = null; Toast.makeText(MainActivity.this, "Could not open file picker", Toast.LENGTH_LONG).show(); }
+            });
+        }
+    }
+
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_CHOOSER_REQUEST) {
+            if (fileChooserCallback != null) {
+                fileChooserCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultCode, data));
+                fileChooserCallback = null;
+            }
+            return;
+        }
+        if (requestCode != BACKUP_REQUEST) return;
+        if (resultCode == RESULT_OK && data != null && data.getData() != null && pendingBackup != null) {
+            try (OutputStream out = getContentResolver().openOutputStream(data.getData())) {
+                if (out == null) throw new IllegalStateException("Cannot open backup destination");
+                out.write(pendingBackup.getBytes(StandardCharsets.UTF_8));
+                out.flush();
+                Toast.makeText(this, "✅ BillMate backup exported successfully", Toast.LENGTH_LONG).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "Backup export failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        }
+        pendingBackup = null;
+    }
+
+    @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code == NOTIFICATION_REQUEST) {
+            ReminderReceiver.schedule(this);
+            Toast.makeText(this, results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED
+                ? "BillMate notifications enabled" : "Enable BillMate notifications in Android Settings", Toast.LENGTH_LONG).show();
+        }
+    }
 }
