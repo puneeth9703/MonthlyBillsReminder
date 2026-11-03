@@ -1,13 +1,13 @@
 plugins { id 'com.android.application' }
 
 android {
-    namespace 'com.example.monthlybills'
-    compileSdk 35
+    namespace 'com.billswipe.app'
+    compileSdk 36
 
     defaultConfig {
-        applicationId 'com.example.monthlybills'
+        applicationId 'com.billswipe.app'
         minSdk 26
-        targetSdk 35
+        targetSdk 36
         versionCode Integer.parseInt((project.findProperty('billmateVersionCode') ?: '1').toString())
         versionName (project.findProperty('billmateVersionName') ?: '1.0').toString()
     }

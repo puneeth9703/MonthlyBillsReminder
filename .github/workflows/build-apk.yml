@@ -1,4 +1,4 @@
-name: Build BillMate Signed APK
+name: Build BillSwipe Signed APK
 
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android SDK 35
+      - name: Install Android SDK 36
         shell: bash
         run: |
           SDKMANAGER=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -type f -name sdkmanager | head -n 1)
@@ -29,7 +29,7 @@ jobs:
             echo 'sdkmanager not found on runner'
             exit 1
           fi
-          "$SDKMANAGER" --install 'platforms;android-35' 'build-tools;35.0.0'
+          "$SDKMANAGER" --install 'platforms;android-36' 'build-tools;36.0.0'
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
