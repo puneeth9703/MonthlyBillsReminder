@@ -71,13 +71,13 @@ jobs:
         run: |
           export BILLMATE_KEYSTORE_FILE="$RUNNER_TEMP/billmate-signing/billmate-release.jks"
           gradle --no-daemon assembleRelease -PbillmateVersionCode=${{ github.run_number }} -PbillmateVersionName=1.0.${{ github.run_number }}
-          cp app/build/outputs/apk/release/app-release.apk BillMate.apk
-          test -s BillMate.apk
+          cp app/build/outputs/apk/release/app-release.apk BillSwipe.apk
+          test -s BillSwipe.apk
 
-      - name: Upload BillMate.apk
+      - name: Upload BillSwipe.apk
         uses: actions/upload-artifact@v4
         with:
-          name: BillMate-APK
-          path: BillMate.apk
+          name: BillSwipe-APK
+          path: BillSwipe.apk
           if-no-files-found: error
           retention-days: 30

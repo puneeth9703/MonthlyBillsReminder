@@ -108,7 +108,7 @@ public class MainActivity extends Activity {
                 Intent save = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 save.addCategory(Intent.CATEGORY_OPENABLE);
                 save.setType("application/json");
-                save.putExtra(Intent.EXTRA_TITLE, "BillMate-backup.json");
+                save.putExtra(Intent.EXTRA_TITLE, "BillSwipe-backup.json");
                 try { startActivityForResult(save, BACKUP_REQUEST); }
                 catch (Exception e) { pendingBackup = null; Toast.makeText(MainActivity.this, "Could not open file picker", Toast.LENGTH_LONG).show(); }
             });
@@ -130,7 +130,7 @@ public class MainActivity extends Activity {
                 if (out == null) throw new IllegalStateException("Cannot open backup destination");
                 out.write(pendingBackup.getBytes(StandardCharsets.UTF_8));
                 out.flush();
-                Toast.makeText(this, "✅ BillMate backup exported successfully", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "✅ BillSwipe backup exported successfully", Toast.LENGTH_LONG).show();
             } catch (Exception e) {
                 Toast.makeText(this, "Backup export failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
             }
@@ -143,7 +143,7 @@ public class MainActivity extends Activity {
         if (code == NOTIFICATION_REQUEST) {
             ReminderReceiver.schedule(this);
             Toast.makeText(this, results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED
-                ? "BillMate notifications enabled" : "Enable BillMate notifications in Android Settings", Toast.LENGTH_LONG).show();
+                ? "BillSwipe notifications enabled" : "Enable BillSwipe notifications in Android Settings", Toast.LENGTH_LONG).show();
         }
     }
 }

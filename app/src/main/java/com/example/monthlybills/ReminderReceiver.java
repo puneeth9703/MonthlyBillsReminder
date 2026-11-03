@@ -45,7 +45,7 @@ public class ReminderReceiver extends BroadcastReceiver {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = (NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
-        NotificationChannel channel = new NotificationChannel(CHANNEL, "BillMate bill reminders", NotificationManager.IMPORTANCE_HIGH);
+        NotificationChannel channel = new NotificationChannel(CHANNEL, "BillSwipe bill reminders", NotificationManager.IMPORTANCE_HIGH);
         channel.setDescription("Daily reminders for unpaid monthly bills");
         channel.enableVibration(true);
         Uri sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
@@ -87,7 +87,7 @@ public class ReminderReceiver extends BroadcastReceiver {
             String body = android.text.TextUtils.join(", ", names);
             Notification.Builder notification = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
-                .setContentTitle("BillMate: " + names.size() + " unpaid bill" + (names.size() == 1 ? "" : "s"))
+                .setContentTitle("BillSwipe: " + names.size() + " unpaid bill" + (names.size() == 1 ? "" : "s"))
                 .setContentText(body)
                 .setStyle(new Notification.BigTextStyle().bigText(body))
                 .setCategory(Notification.CATEGORY_REMINDER)
@@ -95,7 +95,7 @@ public class ReminderReceiver extends BroadcastReceiver {
                 .setAutoCancel(true);
             nm.notify(100, notification.build());
         } catch (Exception e) {
-            android.util.Log.e("BillMate", "Could not show bill reminder", e);
+            android.util.Log.e("BillSwipe", "Could not show bill reminder", e);
         }
     }
 }

@@ -1,6 +1,6 @@
-# BillMate — Permanent APK Signing
+# BillSwipe — Permanent APK Signing
 
-This source ZIP retains the BillMate app, rounded logo, reminders, backup/restore and `BillMate.apk` output. **You must configure your own permanent signing key once.** The ZIP intentionally contains no private key.
+This source ZIP retains the BillMate app, rounded logo, reminders, backup/restore and `BillSwipe.apk` output. **You must configure your own permanent signing key once.** The ZIP intentionally contains no private key.
 
 ## One-time setup (Windows / GitHub)
 
@@ -29,11 +29,11 @@ This source ZIP retains the BillMate app, rounded logo, reminders, backup/restor
    | `BILLMATE_KEY_ALIAS` | `billmate` |
    | `BILLMATE_KEY_PASSWORD` | Password for the key (usually same as keystore) |
 
-4. Upload **the contents** of the `BillMateAndroid` folder to your repository, including hidden `.github` directory. Commit to `main`. The workflow builds a **release APK signed with your own key**, names it `BillMate.apk`, and uploads a `BillMate-APK` artifact (ZIP containing the APK). You can also run it via Actions → Build BillMate Signed APK → Run workflow.
+4. Upload **the contents** of the `BillMateAndroid` folder to your repository, including hidden `.github` directory. Commit to `main`. The workflow builds a **release APK signed with your own key**, names it `BillSwipe.apk`, and uploads a `BillSwipe-APK` artifact (ZIP containing the APK). You can also run it via Actions → Build BillMate Signed APK → Run workflow.
 
 ## Future updates
 
-Use the **same GitHub Secrets / same `.jks` file** for every build. The workflow uses GitHub's increasing run number as Android `versionCode` and generates `BillMate.apk`. If you move to a new GitHub repository or reset the workflow's run numbering, ensure the next `versionCode` is higher than the one already installed (edit the workflow's `-PbillmateVersionCode` accordingly).
+Use the **same GitHub Secrets / same `.jks` file** for every build. The workflow uses GitHub's increasing run number as Android `versionCode` and generates `BillSwipe.apk`. If you move to a new GitHub repository or reset the workflow's run numbering, ensure the next `versionCode` is higher than the one already installed (edit the workflow's `-PbillmateVersionCode` accordingly).
 
 ## Important: existing installations
 
@@ -45,15 +45,15 @@ Never add your `.jks` or passwords to the ZIP or GitHub repository. Keep an offl
 
 ---
 
-# BillMate — Bill Reminder & Tracker
+# BillSwipe — Bill Reminder & Tracker
 
 Android Java/WebView app with swipe-to-pay, recurring monthly bills, and local daily notifications at your selected daily time (9 AM by default).
 
 ## GitHub Actions build
-Upload the **contents** of this folder to the root of your GitHub repository (including `.github/workflows/build-apk.yml`). Commit to `main` to trigger the build, or use Actions > Build BillMate APK > Run workflow. After configuring signing secrets below, download the `BillMate-APK` artifact, extract `BillMate.apk`, and install it on your phone.
+Upload the **contents** of this folder to the root of your GitHub repository (including `.github/workflows/build-apk.yml`). Commit to `main` to trigger the build, or use Actions > Build BillSwipe APK > Run workflow. After configuring signing secrets below, download the `BillSwipe-APK` artifact, extract `BillSwipe.apk`, and install it on your phone.
 
 ## Enable reminders
-Open BillMate, add bills, tap **Alerts**, and grant notification permission. Android battery optimizations may delay reminders.
+Open BillSwipe, add bills, tap **Alerts**, and grant notification permission. Android battery optimizations may delay reminders.
 
 ## Branding
 `app/src/main/assets/billmate-branding.png` is the full brand artwork.
@@ -64,7 +64,7 @@ Open BillMate, add bills, tap **Alerts**, and grant notification permission. And
 This is source code, not a compiled APK. No Android build was executed here. The project keeps its original application ID to allow upgrades over previous builds; existing data should be backed up before reinstalling. 
 
 ## Daily reminder time
-Open BillMate and choose the time under **Daily reminder time**, then tap **Save time**. Tap **Alerts** to grant notification permission. The selected local clock time repeats daily; Android may delay delivery because alarms are inexact.
+Open BillSwipe and choose the time under **Daily reminder time**, then tap **Save time**. Tap **Alerts** to grant notification permission. The selected local clock time repeats daily; Android may delay delivery because alarms are inexact.
 
 ## Uninstall / reinstall data protection
 - Android Auto Backup is enabled for native SharedPreferences (`data.xml`), containing bills, payment status, reminder time and alert-enabled flag.
@@ -82,7 +82,7 @@ Build a **new** APK from the latest commit and install it. If the launcher cache
 The launcher and in-app logo now use the minimal rounded purple receipt/rupee/bell/clock artwork. Android adaptive icons use a purple background with a safe inset for system masks. Build the latest commit's APK to see changes.
 
 ## APK filename
-The GitHub Actions build renames the compiled debug APK to `BillMate.apk` and uploads it inside the `BillMate-APK` artifact ZIP. This changes only the filename, not the app ID, signing, or installed app name.
+The GitHub Actions build renames the compiled debug APK to `BillSwipe.apk` and uploads it inside the `BillSwipe-APK` artifact ZIP. This changes only the filename, not the app ID, signing, or installed app name.
 
 
 ### Pixel 4a / Pixel 10a responsive layout update
@@ -95,3 +95,9 @@ The WebView now respects CSS viewport sizing consistently. Bill rows use a grid 
 This version handles Android 15+ edge-to-edge system bars in `MainActivity.java` using a native `FrameLayout` and `WindowInsets`. The WebView is laid out *inside* the status bar, camera cutout, and navigation bar safe area. CSS is then sized to the actual available viewport. No changes to package ID, signing key configuration, or bill storage are required.
 
 **Test:** On a Pixel 10a, verify the status bar no longer overlaps the BillMate header, open the sidebar and bill dialog, rotate the device, and try increased Display size / Font size. The build has not been verified on a physical phone.
+
+
+## BillSwipe branding update
+
+App display name: **BillSwipe**. Tagline: **Swipe Bills. Stay on Track.**
+The package/application ID, Android local storage keys, backup JSON format, signing environment variable names (`BILLMATE_*`) and keystore remain unchanged to preserve upgrades, existing user data, and GitHub Secrets. The APK artifact is now `BillSwipe.apk`. The original icon artwork is retained.
