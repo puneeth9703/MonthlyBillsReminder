@@ -340,6 +340,11 @@ input:focus-visible,
   color: var(--md-on-primary-container);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
+  transition: color .2s ease;
+}
+
+.summary-amount.is-paid-total {
+  color: var(--md-success);
 }
 
 .summary-paid-box {
@@ -1545,7 +1550,7 @@ dialog::backdrop {
       <div class="summary-card">
         <div class="summary-top">
           <div class="summary-metric">
-            <span class="summary-label">Remaining this month</span>
+            <span id="totalLabel" class="summary-label">Remaining this month</span>
             <b id="total" class="summary-amount">₹0</b>
           </div>
           <div id="paidBox" class="summary-paid-box">
@@ -2081,9 +2086,12 @@ function render() {
   const paidItems = bills.filter(isPaid);
   const unpaidItems = bills.filter(b => !isPaid(b));
   const remaining = unpaidItems.reduce((s, b) => s + Number(b.amount || 0), 0);
+  const paidTotal = paidItems.reduce((s, b) => s + Number(b.amount || 0), 0);
   const pct = bills.length ? Math.round((paidItems.length / bills.length) * 100) : 0;
 
-  el('total').textContent = money(remaining);
+  el('totalLabel').textContent = viewPaid ? 'Paid this month' : 'Remaining this month';
+  el('total').textContent = money(viewPaid ? paidTotal : remaining);
+  el('total').classList.toggle('is-paid-total', viewPaid);
   el('progress').textContent = paidItems.length + '/' + bills.length;
   el('unpaidCount').textContent = String(unpaidItems.length);
   el('paidCount').textContent = String(paidItems.length);
