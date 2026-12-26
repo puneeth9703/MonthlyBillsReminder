@@ -1,152 +1,2435 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17365d"><link rel="manifest" href="manifest.json"><title>BillSwipe — Bill Reminder &amp; Tracker</title><style>body{margin:0;background:#f4f6fa;font:16px Arial;color:#233}header{background:linear-gradient(120deg,#12276d,#6022ba);color:white;padding:22px}main{max-width:620px;margin:auto}h1{margin:0 0 8px;display:flex;align-items:center;gap:12px;font-size:27px}.brand-icon{width:64px;height:64px;border-radius:16px;object-fit:cover}.brand-sub{display:block;font-size:10px;letter-spacing:1.5px;font-weight:normal;margin-top:5px;color:#ddd1ff}.stats{padding:18px;display:flex;justify-content:space-between;background:white;margin:14px;border-radius:14px}.bar{padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap}button{background:#2464d8;color:white;border:0;border-radius:9px;padding:10px 14px;cursor:pointer}.muted{background:#e1e7f0;color:#263b57}.bill{background:white;border-radius:13px;margin:9px 14px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px #0001;touch-action:pan-y}.bill .info{flex:1}.bill small{display:block;color:#789;margin-top:5px}.bill b{font-size:16px}.bill button{padding:8px}dialog{border:0;border-radius:15px;width:min(85%,380px);padding:22px}label{display:block;margin-top:13px}input{width:95%;padding:10px;margin-top:5px;border:1px solid #bbc;border-radius:7px;font-size:16px}.hint{color:#657589;font-size:13px;padding:10px 18px}.empty{padding:35px;text-align:center;color:#789}.reminder-settings{margin:12px 14px;padding:14px 16px;background:#fff;border-radius:13px;box-shadow:0 2px 8px #0001}.reminder-settings label{font-weight:bold;margin:0 0 8px}.reminder-settings input{width:auto;max-width:150px;margin:0 10px 0 0}.reminder-settings .setting-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.reminder-settings small{display:block;color:#657589;margin-top:9px} .header-row{display:flex;align-items:center;justify-content:space-between;gap:14px}.menu-button{background:#ffffff25;font-size:26px;padding:7px 12px;flex-shrink:0}.tabs{display:flex;gap:8px;padding:0 14px 14px}.tabs button{flex:1}.tabs button.active{background:#4928a5;color:white}.drawer-backdrop{position:fixed;inset:0;background:#0008;z-index:9}.drawer{position:fixed;inset:0 0 0 auto;width:min(86vw,340px);background:#fff;z-index:10;padding:calc(24px + env(safe-area-inset-top,0px)) 22px 24px;box-sizing:border-box;box-shadow:-6px 0 28px #0003;overflow-y:auto}.drawer h2{padding:0 4px 18px;border-bottom:1px solid #e6e8f0;margin-bottom:18px}.drawer button{padding:15px 16px!important;border-radius:12px;margin:7px 0!important;font-size:16px}.drawer .drawer-close{margin-top:24px!important}.help-page{margin:14px;padding:22px 20px;background:white;border-radius:16px;line-height:1.65;box-shadow:0 2px 8px #0001}.help-page h2{margin:0 0 12px}.help-page p{margin:10px 0}.help-page .help-note{color:#657589;font-size:13px;margin-top:18px}.confirm-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}.danger{background:#bd283e}.drawer h2{margin-top:0}.drawer button{display:block;width:100%;text-align:left;margin:10px 0}.settings-page{margin:14px;padding:18px;background:white;border-radius:14px}.settings-page .reminder-settings{margin:0;box-shadow:none;padding:4px 0}.settings-page h2{margin-top:0} .paid-action,.icon-delete{background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important;font-size:17px!important;font-weight:normal!important;min-width:32px;min-height:32px;padding:5px!important;line-height:1.2;display:inline-flex;align-items:center;justify-content:center}.paid-action:active,.icon-delete:active{background:transparent!important;opacity:.65}.icon-delete{font-size:17px!important}.bill{transition:transform .22s ease,opacity .22s ease,box-shadow .22s ease;will-change:transform,opacity}.bill.swipe-left{transform:translateX(-95px) rotate(-3deg);opacity:0}.bill.swipe-right{transform:translateX(95px) rotate(3deg);opacity:0}.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#24334b;color:white;padding:13px 18px;border-radius:12px;box-shadow:0 5px 22px #0004;z-index:99;text-align:center;width:max-content;max-width:85vw;font-size:14px} [hidden]{display:none!important} 
-/* Responsive layouts for narrow phones, landscape, tablets, display cutouts and font scaling. */
-*,*::before,*::after{box-sizing:border-box}
-html{width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{min-width:0;max-width:100%;overflow-x:hidden}
-main{width:100%;max-width:720px;min-width:0;margin-inline:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
-header{padding:clamp(14px,4vw,22px) max(14px,env(safe-area-inset-right,0px)) 18px max(14px,env(safe-area-inset-left,0px))}
-.header-row{min-width:0}.header-row h1{min-width:0;flex:1;font-size:clamp(19px,5vw,27px);overflow-wrap:anywhere}
-.brand-icon{width:clamp(42px,12vw,64px);height:clamp(42px,12vw,64px);flex-shrink:0}
-.brand-sub{font-size:clamp(8px,2vw,10px);letter-spacing:clamp(.4px,.3vw,1.5px)}
-.menu-button{flex-shrink:0;min-width:44px;min-height:44px}
-.stats{gap:12px;flex-wrap:wrap}.stats span{min-width:0;overflow-wrap:anywhere}
-.bar,.tabs{min-width:0}.bar button,.tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere}
-.bill{min-width:0;max-width:100%;gap:clamp(5px,1.7vw,12px);padding:clamp(10px,3vw,16px);cursor:pointer}
-.bill .info{min-width:0;overflow-wrap:anywhere}.bill b,.bill small{overflow-wrap:anywhere}
-.bill strong{min-width:0;max-width:30%;overflow-wrap:anywhere;font-size:clamp(12px,3.4vw,16px);text-align:right}
-.bill button{flex:0 0 auto;min-width:32px;min-height:36px}
-.bill:focus-visible{outline:3px solid #7255d5;outline-offset:2px}
-dialog{width:min(420px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);overflow-y:auto;padding:clamp(14px,4vw,22px)}
-dialog input{width:100%;max-width:100%}
-#form p{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-#form p button{margin:0}
-.settings-page,.help-page{min-width:0;overflow-wrap:anywhere}
-.drawer{width:min(86vw,340px);max-width:100%;padding-left:clamp(14px,5vw,22px);padding-right:max(14px,env(safe-area-inset-right,0px))}
-.toast{width:max-content;max-width:calc(100vw - 24px);overflow-wrap:anywhere}
-@media(max-width:360px){.bill{margin-inline:8px;gap:5px;padding:9px}.bill strong{max-width:27%}.bill button{min-width:28px;padding:4px!important}.stats,.settings-page,.help-page{margin-inline:8px}.tabs{padding-inline:8px}.bar{padding-inline:8px}.brand-sub{letter-spacing:0}.menu-button{padding:6px}}
-@media(min-width:721px){main{box-shadow:0 0 28px #15244510;min-height:100dvh}.bill,.stats,.settings-page,.help-page{margin-inline:22px}.bar,.tabs{padding-inline:22px}}
-@media(orientation:landscape) and (max-height:480px){header{padding-top:10px;padding-bottom:10px}.brand-icon{width:40px;height:40px}.drawer{padding-top:max(12px,env(safe-area-inset-top,0px))}.drawer h2{padding-bottom:8px;margin-bottom:8px}}
-@media(prefers-reduced-motion:reduce){.bill{transition:none!important}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3D1288">
+<link rel="manifest" href="manifest.json">
+<title>BillSwipe — Bill Reminder &amp; Tracker</title>
+<style>
+/* ==========================================================================
+   Material Design 3 (Material You) Design Tokens — seeded from #4409A6
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  font-synthesis: none;
 
-/* Pixel 4a / Pixel 10a: layout uses WebView CSS pixels and actual available width. */
-:root{color-scheme:light;font-synthesis:none}
-html,body{width:100%;min-width:0;margin:0;overflow-x:clip}
-body{font-size:16px;line-height:1.45}
-main{width:100%;max-width:none;min-width:0;margin:0 auto;overflow-x:clip}
-header{padding:clamp(12px,3.5vw,22px);padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
-.header-row{display:flex;align-items:center;gap:8px;min-width:0}
-.header-row h1{min-width:0;flex:1;gap:clamp(7px,2vw,12px);font-size:clamp(19px,5vw,27px)}
-.header-row h1 span{min-width:0;overflow-wrap:anywhere}
-.brand-icon{width:clamp(40px,11vw,56px);height:clamp(40px,11vw,56px)}
-.brand-sub{line-height:1.3;letter-spacing:clamp(0px,.2vw,1px)}
-.stats{margin:clamp(8px,2.7vw,14px);padding:clamp(10px,3vw,18px);gap:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.stats span{min-width:0;overflow-wrap:anywhere}
-.bar,.tabs{padding-inline:clamp(8px,2.7vw,14px);gap:8px;flex-wrap:wrap}
-.bar button,.tabs button{max-width:100%;min-height:42px}
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.tabs button{width:100%;padding-inline:6px;overflow-wrap:anywhere}
-.bill{margin:9px clamp(8px,2.7vw,14px);padding:clamp(10px,2.8vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content) 36px 36px;align-items:center;gap:clamp(4px,1.7vw,12px);width:auto;max-width:none;min-width:0}
-.bill .info{min-width:0;overflow-wrap:anywhere}
-.bill strong{min-width:0;max-width:100%;font-size:clamp(12px,3.4vw,16px);overflow-wrap:anywhere;text-align:right}
-.bill button{width:36px;min-width:36px;min-height:40px;padding:4px!important;justify-self:center}
-.settings-page,.help-page{margin:clamp(8px,2.7vw,14px);padding:clamp(12px,3.6vw,22px);max-width:none}
-.reminder-settings .setting-row{display:flex;flex-wrap:wrap}
-.reminder-settings input{max-width:100%}
-dialog{box-sizing:border-box;width:min(420px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto}
-.drawer{width:min(88%,360px);max-width:100%;padding-right:max(16px,env(safe-area-inset-right));padding-left:16px}
-.toast{max-width:calc(100% - 24px)}
-@media(max-width:390px){
- .bill{grid-template-columns:minmax(0,1fr) 36px 36px;column-gap:5px}
- .bill strong{grid-column:1;grid-row:2;text-align:left;max-width:100%;font-size:14px}
- .bill .info{grid-column:1;grid-row:1}
- .bill button:nth-last-child(2){grid-column:2;grid-row:1 / span 2}
- .bill button:last-child{grid-column:3;grid-row:1 / span 2}
- .header-row h1{font-size:clamp(18px,5vw,23px)}
+  /* Brand & Accent */
+  --md-primary: #5227B0;
+  --md-primary-deep: #3D1288;
+  --md-primary-bright: #6B32C8;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #E9DDFF;
+  --md-on-primary-container: #22005D;
+
+  --md-secondary: #625B71;
+  --md-secondary-container: #E8DEF8;
+  --md-on-secondary-container: #1E192B;
+
+  --md-tertiary: #8C5000;
+  --md-tertiary-container: #FFEDC7;
+  --md-on-tertiary-container: #2D1600;
+
+  --md-success: #146C39;
+  --md-success-container: #D3F4DC;
+  --md-on-success-container: #00210D;
+
+  --md-error: #B3261E;
+  --md-on-error: #FFFFFF;
+  --md-error-container: #F9DEDC;
+  --md-on-error-container: #410E0B;
+
+  /* Surfaces */
+  --md-surface: #FAF7FD;
+  --md-surface-lowest: #FFFFFF;
+  --md-surface-low: #F4EFFA;
+  --md-surface-container: #F1ECF8;
+  --md-surface-high: #E8E0F0;
+  --md-surface-highest: #E1D9EA;
+  --md-surface-outer: #EFEAF5;
+
+  /* Text & Outlines */
+  --md-on-surface: #1D1A22;
+  --md-on-surface-variant: #4E4857;
+  --md-outline: #7D7687;
+  --md-outline-variant: #D5CEE0;
+
+  /* Snackbar */
+  --md-inverse-surface: #322F37;
+  --md-inverse-on-surface: #F5EFF7;
+  --md-inverse-primary: #CFBCFF;
+
+  /* Elevation */
+  --md-elev-1: 0 1px 3px rgba(29, 26, 34, .06), 0 1px 2px rgba(29, 26, 34, .04);
+  --md-elev-2: 0 3px 10px rgba(34, 0, 93, .08), 0 1px 3px rgba(29, 26, 34, .06);
+  --md-elev-3: 0 8px 24px rgba(34, 0, 93, .14), 0 2px 6px rgba(29, 26, 34, .08);
+  --md-elev-fab: 0 4px 14px rgba(61, 18, 136, .30), 0 2px 5px rgba(29, 26, 34, .12);
+
+  /* Radii */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --max-w: 760px;
+  --nav-h: 72px;
+  --font: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-@media(min-width:700px){main{max-width:760px;box-shadow:0 0 28px #15244510}.bill{margin-inline:18px}.stats,.settings-page,.help-page{margin-inline:18px}}
-@media(orientation:landscape) and (max-height:500px){dialog{max-height:calc(100dvh - 12px)}header{padding-block:10px}}
 
-/* Android safe-area is handled by the native FrameLayout. CSS sizes refer to
-   the unobstructed WebView viewport, never the entire physical screen. */
-html{width:100%;height:100%;overflow-x:hidden}
-body{width:100%;min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
-header{padding:16px clamp(14px,4vw,24px) 18px!important}
-.header-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
-.header-row h1{display:flex;align-items:center;flex:1;min-width:0;margin:0;font-size:clamp(19px,5vw,26px);line-height:1.15;overflow-wrap:normal}
-.header-row h1 span{min-width:0;overflow-wrap:anywhere}
-.brand-icon{width:clamp(44px,11vw,54px);height:clamp(44px,11vw,54px);flex-shrink:0}
-.menu-button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-main{max-width:760px;width:100%;min-height:0;overflow-x:hidden}
-.stats{margin:12px 14px;padding:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.bill{min-width:0;overflow:hidden}
-.bill .info{min-width:0}
-.bill strong{white-space:normal;overflow-wrap:anywhere}
-dialog{max-height:calc(100dvh - 28px);max-width:calc(100vw - 24px);overscroll-behavior:contain}
-.drawer{height:100dvh;max-height:100dvh;padding-top:22px;padding-bottom:22px;overflow-y:auto}
-.drawer-backdrop{height:100dvh}
-.toast{bottom:20px}
-@media(max-width:390px){.header-row{gap:8px}.brand-icon{width:42px;height:42px}.header-row h1{font-size:clamp(18px,5vw,22px)}.brand-sub{font-size:9px}.stats{margin-inline:10px}.bill{margin-inline:10px}}
-@media(min-width:700px){header{padding-inline:max(20px,calc((100vw - 760px)/2 + 20px))!important}}
-</style><main><header><div class="header-row"><h1><img src="billmate-icon.png" alt="" class="brand-icon"><span>BillSwipe<small class="brand-sub">SWIPE BILLS. STAY ON TRACK.</small></span></h1><button type="button" class="menu-button" aria-label="Open navigation menu" aria-expanded="false" onclick="openMenu()">☰</button></div><div id="month"></div></header><div class="stats"><span><b id="total">₹0</b><br><small>Remaining</small></span><span><b id="progress">0/0</b><br><small>Paid</small></span></div><section id="homePage"><div class="bar"><button onclick="edit()">+ Add bill</button></div><div class="tabs"><button id="unpaidTab" onclick="setView(false)">Unpaid bills</button><button id="paidTab" class="muted" onclick="setView(true)">Paid bills</button></div></section><section id="settingsPage" class="settings-page" hidden><h2>⚙ Settings</h2><section class="reminder-settings"><label for="reminderTime">🔔 Daily reminder time</label><div class="setting-row"><input id="reminderTime" type="time" value="09:00" aria-label="Daily reminder time"><button type="button" onclick="saveReminderTime()">Save time</button></div><small id="reminderStatus">Default: 9:00 AM. Repeats every day for unpaid bills.</small></section><h3>Backup &amp; restore</h3><div class="bar"><button class="muted" onclick="exportBills()">⬇ Export backup</button><button class="muted" onclick="document.getElementById('importBackup').click()">⬆ Restore backup</button><input type="file" id="importBackup" accept="application/json,.json" style="display:none" onchange="importBills(event)"></div><small>To enable notifications later, use Android Settings → Apps → BillSwipe → Notifications.</small></section><section id="helpPage" class="help-page" hidden><h2>💜 BillSwipe — Quick Help</h2><p>📝 <b>Add bills:</b> Tap + Add bill, enter the bill name, amount (₹) and due day, then Save.</p><p>💰 <b>Prices & amounts:</b> Enter the amount you pay for each bill. The Remaining total shows the sum of your unpaid bills. BillSwipe itself does not calculate or charge payment fees.</p><p>📋 <b>Paid / Unpaid:</b> Use the Paid bills and Unpaid bills tabs to switch lists. The layout adapts to your phone’s available screen width and text size.</p><p>👉 <b>Mark paid:</b> Swipe a bill left or right, or tap the small 💸 icon. Paid bills can be marked unpaid again.</p><p>✏️ <b>Bill details:</b> Tap anywhere on a bill or use ⋯ to open its details. Edit the bill there, or tap the small red 🗑️ icon and confirm to delete it permanently.</p><p>🔔 <b>Reminders:</b> Choose your daily reminder time in ⚙ Settings (default 9:00 AM). Allow notification permission.</p><p>🔄 <b>Monthly reset:</b> Bills return as unpaid on the 1st of each month.</p><p>💾 <b>Backup:</b> Go to ⚙ Settings → Export backup. On Android, choose a location in the system file picker (such as Downloads, Documents, or Google Drive) and tap Save. The file is named BillSwipe-backup.json. A message at the bottom confirms a successful export. Use Restore backup to import that saved JSON file later.</p><p class="help-note">💜 BillSwipe — Swipe Bills. Stay on Track. ✅</p></section><div id="menuBackdrop" class="drawer-backdrop" onclick="closeMenu()" hidden></div><nav id="sideMenu" class="drawer" aria-label="Navigation" hidden><h2>💜 BillSwipe</h2><button onclick="showPage('home')">📋 Bills</button><button onclick="showPage('settings')">⚙ Settings</button><button onclick="showPage('help')">❓ Help &amp; prices</button><button class="muted drawer-close" onclick="closeMenu()">✕ Close</button></nav><div id="list"></div><div id="homeHints"><p class="hint">Swipe a bill left or right to mark it paid. All recurring bills reappear on the 1st of each month. Data stays on this device.</p></div></main><dialog id="dlg"><form id="form"><h2 id="title">Add bill</h2><label>Bill name<input id="name" required maxlength="70" placeholder="Electricity"></label><label>Amount (₹)<input id="amount" type="number" min="0" step=".01" required></label><label>Due day (1–31)<input id="day" type="number" min="1" max="31" value="5" required></label><p><button type="submit">Save</button> <button class="muted" type="button" onclick="dlg.close()">Cancel</button> <button type="button" class="icon-delete" id="delete" onclick="removeBill()" aria-label="Delete bill" title="Delete bill">🗑️</button></p></form></dialog><dialog id="confirmDialog" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Delete this bill?</h2><p id="confirmMessage">This recurring bill and its payment history will be removed.</p><div class="confirm-actions"><button type="button" class="muted" onclick="cancelDelete()">Cancel</button><button type="button" class="danger" onclick="confirmDelete()">Delete bill</button></div></dialog><script>
-const get=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d)), billsKey='bills-recurring-v1',paidKey='bills-paid-v1';let bills=get(billsKey,[]),paid=get(paidKey,{}),viewPaid=false,editing=null,pendingDeleteId=null;
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+html {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--md-surface-outer);
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--md-on-surface);
+  background: var(--md-surface);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+button, input {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+input:focus-visible,
+.bill:focus-visible,
+.action-row:focus-visible {
+  outline: 2.5px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.ms-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ms-icon.fill { fill: currentColor; stroke: none; }
+.ms-icon.sm { width: 18px; height: 18px; }
+.ms-icon.lg { width: 24px; height: 24px; }
+
+/* App Shell */
+.app-shell {
+  width: 100%;
+  min-height: 100dvh;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  background: var(--md-surface);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 761px) {
+  body { background: var(--md-surface-outer); }
+  .app-shell { box-shadow: 0 0 36px rgba(34, 0, 93, .08); }
+}
+
+/* ==========================================================================
+   Material 3 Top App Bar
+   ========================================================================== */
+.top-app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  background: linear-gradient(135deg, var(--md-primary-deep) 0%, var(--md-primary) 60%, var(--md-primary-bright) 100%);
+  color: var(--md-on-primary);
+  padding: 14px clamp(14px, 4vw, 22px) 16px;
+  box-shadow: 0 2px 10px rgba(34, 0, 93, .16);
+}
+
+.top-app-bar.subpage {
+  padding-top: 10px;
+  padding-bottom: 12px;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.8vw, 14px);
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.brand-icon {
+  width: clamp(42px, 11vw, 48px);
+  height: clamp(42px, 11vw, 48px);
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .24), inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.brand-sub {
+  display: block;
+  font-size: clamp(9px, 2.2vw, 10.5px);
+  font-weight: 600;
+  letter-spacing: clamp(0.6px, 0.25vw, 1.2px);
+  color: rgba(233, 221, 255, .92);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+.subpage-title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--md-on-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-meta {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.month-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, .16);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(4px);
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+  transition: background-color .16s ease, transform .12s ease;
+}
+
+.icon-btn:hover { background: rgba(255, 255, 255, .12); }
+.icon-btn:active { background: rgba(255, 255, 255, .22); transform: scale(.94); }
+
+.icon-btn.on-light { color: var(--md-on-surface-variant); }
+.icon-btn.on-light:hover { background: rgba(82, 39, 176, .08); }
+.icon-btn.on-light:active { background: rgba(82, 39, 176, .16); }
+
+.menu-button {
+  background: rgba(255, 255, 255, .14);
+  color: #FFFFFF;
+}
+
+/* Main Content Area */
+.content-area {
+  flex: 1;
+  min-width: 0;
+  padding: 14px clamp(12px, 3.6vw, 20px) calc(var(--nav-h) + 88px);
+}
+
+.content-area.subpage-pad {
+  padding-bottom: calc(var(--nav-h) + 28px);
+}
+
+/* ==========================================================================
+   M3 Hero Summary Card (Home)
+   ========================================================================== */
+.summary-card {
+  background: var(--md-surface-lowest);
+  border-radius: var(--r-lg);
+  padding: clamp(16px, 4vw, 20px);
+  border: 1px solid var(--md-outline-variant);
+  box-shadow: var(--md-elev-2);
+  margin-bottom: 16px;
+}
+
+.summary-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.summary-metric { min-width: 0; }
+
+.summary-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--md-on-surface-variant);
+  margin-bottom: 4px;
+}
+
+.summary-amount {
+  display: block;
+  font-size: clamp(24px, 6.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--md-on-primary-container);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.summary-paid-box {
+  justify-self: end;
+  text-align: right;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  min-width: 92px;
+}
+
+.summary-paid-box.all-done {
+  background: var(--md-success-container);
+  color: var(--md-on-success-container);
+}
+
+.summary-paid-val {
+  display: block;
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-paid-lbl {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: .82;
+  margin-top: 2px;
+}
+
+.progress-wrap {
+  margin-top: 16px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--md-surface-high);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--md-primary), #7E4CE0);
+  transition: width .35s cubic-bezier(.2, 0, 0, 1), background-color .25s ease;
+}
+
+.progress-fill.complete {
+  background: var(--md-success);
+}
+
+/* ==========================================================================
+   M3 Segmented Button (Unpaid / Paid)
+   ========================================================================== */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--md-outline);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--md-surface-lowest);
+  margin-bottom: 14px;
+}
+
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  background: transparent;
+  transition: background-color .18s ease, color .18s ease;
+  min-width: 0;
+}
+
+.seg-btn + .seg-btn {
+  border-left: 1px solid var(--md-outline);
+}
+
+.seg-btn.active {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.seg-btn:not(.active):hover {
+  background: var(--md-surface-low);
+}
+
+.seg-btn:active {
+  filter: brightness(.95);
+}
+
+.seg-check {
+  display: none;
+  width: 17px;
+  height: 17px;
+}
+
+.seg-btn.active .seg-check {
+  display: inline-block;
+}
+
+.seg-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--md-surface-high);
+  color: var(--md-on-surface-variant);
+}
+
+.seg-btn.active .seg-count {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+/* ==========================================================================
+   M3 Bill List & Swipeable Cards
+   ========================================================================== */
+#list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bill-slot {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--md-success-container);
+  transition: max-height .24s ease, opacity .22s ease, margin .22s ease;
+}
+
+.bill-slot.mode-unpay {
+  background: var(--md-primary-container);
+}
+
+.swipe-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+
+.swipe-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--md-on-success-container);
+}
+
+.bill-slot.mode-unpay .swipe-cue {
+  color: var(--md-on-primary-container);
+}
+
+.bill {
+  position: relative;
+  z-index: 1;
+  background: var(--md-surface-lowest);
+  border: 1px solid rgba(213, 206, 224, .85);
+  border-radius: var(--r-md);
+  padding: 12px clamp(8px, 2.5vw, 12px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--md-elev-1);
+  touch-action: pan-y;
+  transition: transform .22s cubic-bezier(.2, 0, 0, 1), opacity .22s ease, box-shadow .18s ease, background-color .16s ease;
+  will-change: transform, opacity;
+}
+
+.bill-tap {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) minmax(0, max-content);
+  align-items: center;
+  gap: clamp(8px, 2.4vw, 12px);
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  border-radius: var(--r-sm);
+  padding: 2px;
+}
+
+.bill-tap:focus-visible {
+  outline: 2.5px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.bill.dragging {
+  transition: none !important;
+  box-shadow: var(--md-elev-3);
+}
+
+.bill:active:not(.dragging) {
+  background: var(--md-surface-low);
+}
+
+.bill.swipe-left {
+  transform: translateX(-110%) rotate(-1.5deg);
+  opacity: 0;
+}
+
+.bill.swipe-right {
+  transform: translateX(110%) rotate(1.5deg);
+  opacity: 0;
+}
+
+/* Leading Category Avatar */
+.bill-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cat-power   { background: #FFF0C4; color: #8A5300; }
+.cat-wifi    { background: #DCEBFF; color: #0B4F9C; }
+.cat-mobile  { background: #E3E0FF; color: #39289F; }
+.cat-home    { background: #D7F2EE; color: #0A5B52; }
+.cat-water   { background: #D5F0FB; color: #00557A; }
+.cat-gas     { background: #FFE4D4; color: #9A3706; }
+.cat-card    { background: #E9DDFF; color: #4C1DA6; }
+.cat-media   { background: #FCE0EE; color: #8F1D58; }
+.cat-shield  { background: #D6F3DF; color: #146336; }
+.cat-default { background: var(--md-primary-container); color: var(--md-primary); }
+
+.bill .info {
+  min-width: 0;
+}
+
+.bill-name {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.bill.is-paid .bill-name {
+  color: var(--md-on-surface-variant);
+}
+
+.bill-sub-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  margin-top: 3px;
+}
+
+.bill-due {
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+  white-space: nowrap;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.status-pill.overdue { background: var(--md-error-container); color: var(--md-on-error-container); }
+.status-pill.today   { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+.status-pill.soon    { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.status-pill.paid    { background: var(--md-success-container); color: var(--md-on-success-container); }
+
+.bill-amount {
+  font-size: clamp(14px, 3.6vw, 15.5px);
+  font-weight: 700;
+  color: var(--md-on-surface);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bill.is-paid .bill-amount {
+  color: var(--md-success);
+}
+
+.bill-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.bill-action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-on-surface-variant);
+  transition: background-color .15s ease, color .15s ease, transform .12s ease;
+}
+
+.bill-action-btn.mark-paid {
+  color: var(--md-success);
+  background: rgba(20, 108, 57, .08);
+}
+
+.bill-action-btn.mark-paid:hover {
+  background: rgba(20, 108, 57, .16);
+}
+
+.bill-action-btn.mark-unpaid {
+  color: var(--md-primary);
+  background: rgba(82, 39, 176, .08);
+}
+
+.bill-action-btn.mark-unpaid:hover {
+  background: rgba(82, 39, 176, .16);
+}
+
+.bill-action-btn.more:hover {
+  background: var(--md-surface-high);
+}
+
+.bill-action-btn:active {
+  transform: scale(.9);
+}
+
+/* Narrow Phone Reflow (Pixel 4a / large display scaling) */
+@media (max-width: 400px) {
+  .bill-tap {
+    grid-template-columns: 40px minmax(0, 1fr);
+    row-gap: 3px;
+  }
+  .bill-avatar { width: 40px; height: 40px; grid-row: 1 / span 2; }
+  .bill .info { grid-column: 2; grid-row: 1; }
+  .bill-amount { grid-column: 2; grid-row: 2; text-align: left; }
+  .bill-actions { flex-direction: column; gap: 2px; }
+  .bill-action-btn { width: 34px; height: 34px; }
+  .summary-top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .summary-paid-box { padding: 8px 12px; min-width: 76px; }
+}
+
+/* ==========================================================================
+   Empty State
+   ========================================================================== */
+.empty-state {
+  background: var(--md-surface-lowest);
+  border: 1px dashed var(--md-outline-variant);
+  border-radius: var(--r-lg);
+  padding: 36px 22px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  margin: 0 auto 14px;
+  background: var(--md-primary-container);
+  color: var(--md-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon.success {
+  background: var(--md-success-container);
+  color: var(--md-success);
+}
+
+.empty-state h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+}
+
+.empty-state p {
+  margin: 0 auto 18px;
+  max-width: 280px;
+  font-size: 13.5px;
+  color: var(--md-on-surface-variant);
+}
+
+/* Tip Banner */
+.hint-card {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--md-surface-low);
+  color: var(--md-on-surface-variant);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.hint-card .ms-icon {
+  margin-top: 1px;
+  color: var(--md-primary);
+}
+
+/* ==========================================================================
+   Material 3 Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background-color .16s ease, box-shadow .16s ease, transform .1s ease;
+  white-space: nowrap;
+}
+
+.btn:active { transform: scale(.97); }
+
+.btn-filled {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: var(--md-elev-1);
+}
+.btn-filled:hover { background: var(--md-primary-deep); box-shadow: var(--md-elev-2); }
+
+.btn-tonal {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+.btn-tonal:hover { background: var(--md-primary-container); }
+
+.btn-text {
+  background: transparent;
+  color: var(--md-primary);
+  padding-inline: 14px;
+}
+.btn-text:hover { background: rgba(82, 39, 176, .08); }
+
+.btn-danger {
+  background: var(--md-error);
+  color: var(--md-on-error);
+}
+.btn-danger:hover { filter: brightness(.92); }
+
+.btn-danger-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-error);
+  background: var(--md-error-container);
+  transition: transform .12s ease, filter .15s ease;
+}
+.btn-danger-icon:hover { filter: brightness(.95); }
+.btn-danger-icon:active { transform: scale(.92); }
+
+/* ==========================================================================
+   Extended FAB (Home)
+   ========================================================================== */
+.fab {
+  position: fixed;
+  z-index: 7;
+  bottom: calc(var(--nav-h) + 16px);
+  right: max(16px, calc((100vw - var(--max-w)) / 2 + 16px));
+  height: 56px;
+  padding: 0 20px 0 16px;
+  border-radius: var(--r-md);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: var(--md-elev-fab);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform .16s cubic-bezier(.2, 0, 0, 1), background-color .16s ease, box-shadow .16s ease;
+}
+
+.fab:hover {
+  background: var(--md-primary-deep);
+}
+
+.fab:active {
+  transform: scale(.94);
+}
+
+/* ==========================================================================
+   Material 3 Bottom Navigation Bar
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--max-w);
+  height: var(--nav-h);
+  z-index: 8;
+  background: var(--md-surface-container);
+  border-top: 1px solid var(--md-surface-highest);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  padding: 6px 8px 8px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  color: var(--md-on-surface-variant);
+  font-size: 12px;
+  font-weight: 500;
+  transition: color .18s ease;
+}
+
+.nav-pill {
+  width: 64px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color .2s cubic-bezier(.2, 0, 0, 1), transform .16s ease;
+}
+
+.nav-item.active {
+  color: var(--md-on-surface);
+  font-weight: 700;
+}
+
+.nav-item.active .nav-pill {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.nav-item:active .nav-pill {
+  transform: scale(.92);
+}
+
+/* ==========================================================================
+   Settings & Help Screens (M3 Preference Cards)
+   ========================================================================== */
+.section-heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-primary);
+  margin: 18px 6px 8px;
+}
+
+.section-heading:first-child { margin-top: 4px; }
+
+.m3-card {
+  background: var(--md-surface-lowest);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--r-lg);
+  box-shadow: var(--md-elev-1);
+  overflow: hidden;
+}
+
+.m3-card + .m3-card { margin-top: 12px; }
+
+.card-pad {
+  padding: 18px;
+}
+
+.setting-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.leading-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--md-primary-container);
+  color: var(--md-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.leading-badge.amber { background: var(--md-tertiary-container); color: var(--md-tertiary); }
+.leading-badge.green { background: var(--md-success-container); color: var(--md-success); }
+.leading-badge.blue  { background: #DCEBFF; color: #0B4F9C; }
+
+.setting-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+}
+
+.setting-desc {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--md-on-surface-variant);
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.m3-time-input {
+  flex: 1;
+  min-width: 140px;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--md-outline);
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.m3-time-input:focus {
+  border-color: var(--md-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(82, 39, 176, .14);
+}
+
+.status-note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--md-surface-low);
+  color: var(--md-on-surface-variant);
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.status-note .ms-icon { color: var(--md-primary); margin-top: 1px; }
+
+.action-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  text-align: left;
+  background: transparent;
+  transition: background-color .15s ease;
+}
+
+.action-row + .action-row {
+  border-top: 1px solid var(--md-surface-highest);
+}
+
+.action-row:hover { background: var(--md-surface-low); }
+.action-row:active { background: var(--md-surface-high); }
+
+.action-row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.action-row-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+}
+
+.action-row-sub {
+  display: block;
+  font-size: 12.5px;
+  color: var(--md-on-surface-variant);
+  margin-top: 2px;
+}
+
+.about-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--md-elev-1);
+}
+
+.help-hero {
+  background: linear-gradient(135deg, var(--md-primary-container) 0%, #F4EEFF 100%);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.help-hero h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--md-on-primary-container);
+}
+
+.help-hero p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--md-on-surface-variant);
+}
+
+.help-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.help-item + .help-item {
+  border-top: 1px solid var(--md-surface-highest);
+}
+
+.help-item-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--md-surface-low);
+  color: var(--md-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.help-item-body {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--md-on-surface-variant);
+}
+
+.help-item-body b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  margin-bottom: 2px;
+}
+
+.help-footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--md-primary);
+  padding: 10px;
+}
+
+/* ==========================================================================
+   Material 3 Modal Navigation Drawer
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 26, 34, .46);
+  z-index: 20;
+  backdrop-filter: blur(2px);
+  animation: fadeIn .18s ease;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86vw, 320px);
+  max-width: 100%;
+  background: var(--md-surface-low);
+  border-radius: 28px 0 0 28px;
+  z-index: 21;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 32px rgba(29, 26, 34, .22);
+  overflow-y: auto;
+  animation: slideInRight .22s cubic-bezier(.2, 0, 0, 1);
+}
+
+.drawer-head {
+  background: linear-gradient(135deg, var(--md-primary-deep), var(--md-primary));
+  color: #FFFFFF;
+  padding: 24px 20px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.drawer-head img {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+}
+
+.drawer-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.drawer-head small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.9px;
+  color: rgba(233, 221, 255, .92);
+  margin-top: 2px;
+}
+
+.drawer-nav {
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.drawer-item {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--md-on-surface-variant);
+  text-align: left;
+  transition: background-color .16s ease, color .16s ease;
+}
+
+.drawer-item:hover {
+  background: var(--md-surface-high);
+}
+
+.drawer-item.active {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-weight: 700;
+}
+
+.drawer-divider {
+  height: 1px;
+  background: var(--md-outline-variant);
+  margin: 10px 12px;
+}
+
+.drawer-foot {
+  padding: 12px 16px 20px;
+}
+
+.drawer-foot p {
+  margin: 0 4px 12px;
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+}
+
+.drawer-close-btn {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Material 3 Dialogs
+   ========================================================================== */
+dialog {
+  border: 0;
+  border-radius: var(--r-xl);
+  background: var(--md-surface-lowest);
+  color: var(--md-on-surface);
+  width: min(420px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 28px);
+  padding: 24px;
+  box-shadow: var(--md-elev-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  animation: dialogIn .2s cubic-bezier(.2, 0, 0, 1);
+}
+
+dialog::backdrop {
+  background: rgba(29, 26, 34, .46);
+  backdrop-filter: blur(2px);
+}
+
+.dlg-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dlg-header h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.dlg-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--md-primary-container);
+  color: var(--md-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dlg-icon.danger {
+  background: var(--md-error-container);
+  color: var(--md-error);
+}
+
+.dlg-body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--md-on-surface-variant);
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+  margin: 0 0 6px 2px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-prefix {
+  position: absolute;
+  left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--md-primary);
+  pointer-events: none;
+}
+
+.m3-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1.5px solid var(--md-outline);
+  border-radius: var(--r-sm);
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-size: 16px;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+
+.m3-input.has-prefix {
+  padding-left: 32px;
+}
+
+.m3-input:focus {
+  border-color: var(--md-primary);
+  background: var(--md-surface-lowest);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(82, 39, 176, .14);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 340px) {
+  .field-grid { grid-template-columns: 1fr; }
+}
+
+.dlg-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.dlg-actions.end {
+  justify-content: flex-end;
+}
+
+.dlg-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   Material 3 Snackbar (Toast)
+   ========================================================================== */
+.toast {
+  position: fixed;
+  z-index: 99;
+  bottom: calc(var(--nav-h) + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  min-width: min(260px, calc(100vw - 28px));
+  max-width: min(460px, calc(100vw - 28px));
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--r-sm);
+  background: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  box-shadow: var(--md-elev-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  animation: snackIn .2s cubic-bezier(.2, 0, 0, 1);
+}
+
+.toast.above-fab {
+  bottom: calc(var(--nav-h) + 84px);
+}
+
+.toast-action {
+  color: var(--md-inverse-primary);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: var(--r-xs);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.toast-action:hover {
+  background: rgba(207, 188, 255, .14);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes dialogIn {
+  from { opacity: 0; transform: scale(.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes snackIn {
+  from { opacity: 0; transform: translate(-50%, 14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .top-app-bar { padding-block: 8px; }
+  .brand-icon { width: 38px; height: 38px; }
+  .header-meta { margin-top: 6px; }
+  :root { --nav-h: 58px; }
+  .nav-pill { height: 26px; width: 54px; }
+  .fab { height: 48px; bottom: calc(var(--nav-h) + 10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Top App Bar -->
+  <header id="appHeader" class="top-app-bar">
+    <div class="header-row" id="homeHeaderRow">
+      <h1 class="brand-lockup">
+        <img src="billmate-icon.png" alt="" class="brand-icon">
+        <span class="brand-text">
+          <span class="brand-name">BillSwipe</span>
+          <small class="brand-sub">SWIPE BILLS. STAY ON TRACK.</small>
+        </span>
+      </h1>
+      <button type="button" class="icon-btn menu-button" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" onclick="openMenu()">
+        <svg class="ms-icon lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <div class="header-row" id="subHeaderRow" hidden>
+      <button type="button" class="icon-btn" aria-label="Back to Bills" onclick="showPage('home')">
+        <svg class="ms-icon lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+      </button>
+      <h1 class="subpage-title" id="subPageTitle">Settings</h1>
+      <button type="button" class="icon-btn menu-button" aria-label="Open navigation menu" aria-expanded="false" onclick="openMenu()">
+        <svg class="ms-icon lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <div class="header-meta" id="headerMeta">
+      <span class="month-chip">
+        <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span id="month"></span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="contentArea" class="content-area">
+    <!-- Home / Bills Screen -->
+    <section id="homePage" aria-label="Monthly bills">
+      <div class="summary-card">
+        <div class="summary-top">
+          <div class="summary-metric">
+            <span class="summary-label">Remaining this month</span>
+            <b id="total" class="summary-amount">₹0</b>
+          </div>
+          <div id="paidBox" class="summary-paid-box">
+            <b id="progress" class="summary-paid-val">0/0</b>
+            <small class="summary-paid-lbl">Paid</small>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressCaption">Add your recurring bills to begin</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Monthly bills paid progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Filter bills">
+        <button type="button" role="tab" id="unpaidTab" class="seg-btn active" aria-selected="true" onclick="setView(false)">
+          <svg class="ms-icon seg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+          <span>Unpaid</span>
+          <span id="unpaidCount" class="seg-count">0</span>
+        </button>
+        <button type="button" role="tab" id="paidTab" class="seg-btn" aria-selected="false" onclick="setView(true)">
+          <svg class="ms-icon seg-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+          <span>Paid</span>
+          <span id="paidCount" class="seg-count">0</span>
+        </button>
+      </div>
+
+      <div id="list"></div>
+
+      <div id="homeHints" class="hint-card">
+        <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Swipe any bill left or right to mark it paid. Recurring bills reset automatically on the 1st of every month. All data stays on this device.</span>
+      </div>
+    </section>
+
+    <!-- Settings Screen -->
+    <section id="settingsPage" aria-label="Settings" hidden>
+      <div class="section-heading">Notifications</div>
+      <div class="m3-card card-pad">
+        <div class="setting-header">
+          <span class="leading-badge amber">
+            <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </span>
+          <div>
+            <h2 class="setting-title">Daily reminder time</h2>
+            <p class="setting-desc">Get a daily alert when bills are still unpaid.</p>
+          </div>
+        </div>
+        <div class="time-row">
+          <input id="reminderTime" class="m3-time-input" type="time" value="09:00" aria-label="Daily reminder time">
+          <button type="button" class="btn btn-filled" onclick="saveReminderTime()">
+            <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            Save time
+          </button>
+        </div>
+        <div class="status-note">
+          <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span id="reminderStatus">Default: 9:00 AM. Repeats every day for unpaid bills.</span>
+        </div>
+        <div class="status-note">
+          <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>To enable notifications later, open Android Settings → Apps → BillSwipe → Notifications.</span>
+        </div>
+      </div>
+
+      <div class="section-heading">Backup &amp; Restore</div>
+      <div class="m3-card">
+        <button type="button" class="action-row" onclick="exportBills()">
+          <span class="leading-badge blue">
+            <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+          <span class="action-row-body">
+            <span class="action-row-title">Export backup</span>
+            <span class="action-row-sub">Save BillSwipe-backup.json to Downloads or Drive</span>
+          </span>
+          <svg class="ms-icon sm" style="color:var(--md-on-surface-variant)" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <button type="button" class="action-row" onclick="document.getElementById('importBackup').click()">
+          <span class="leading-badge green">
+            <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+          <span class="action-row-body">
+            <span class="action-row-title">Restore backup</span>
+            <span class="action-row-sub">Import bills from a saved JSON backup file</span>
+          </span>
+          <svg class="ms-icon sm" style="color:var(--md-on-surface-variant)" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <input type="file" id="importBackup" accept="application/json,.json" style="display:none" onchange="importBills(event)">
+      </div>
+
+      <div class="section-heading">About</div>
+      <div class="m3-card card-pad">
+        <div class="about-row">
+          <img src="billmate-icon.png" alt="" class="about-icon">
+          <div>
+            <h3 class="setting-title">BillSwipe</h3>
+            <p class="setting-desc">Swipe Bills. Stay on Track. All recurring bills and payment history stay stored locally on your device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help & Prices Screen -->
+    <section id="helpPage" aria-label="Help and prices" hidden>
+      <div class="help-hero">
+        <img src="billmate-icon.png" alt="" class="about-icon">
+        <div>
+          <h2>BillSwipe — Quick Help</h2>
+          <p>Simple monthly bill tracking with zero fees and full privacy.</p>
+        </div>
+      </div>
+
+      <div class="section-heading">Managing Bills</div>
+      <div class="m3-card">
+        <div class="help-item">
+          <span class="help-item-icon">
+            <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <div class="help-item-body">
+            <b>Add bills</b>
+            Tap the <strong>Add bill</strong> button, enter the bill name, amount (₹), and due day (1–31), then tap Save.
+          </div>
+        </div>
+
+        <div class="help-item">
+          <span class="help-item-icon">
+            <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9"/></svg>
+          </span>
+          <div class="help-item-body">
+            <b>Prices &amp; amounts</b>
+            Enter the amount you pay for each bill. Remaining total shows the sum of your unpaid bills. BillSwipe does not calculate or charge payment fees.
+          </div>
+        </div>
+
+        <div class="help-item">
+          <span class="help-item-icon">
+            <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="7"/><path d="M12 5v14"/></svg>
+          </span>
+          <div class="help-item-body">
+            <b>Paid / Unpaid tabs</b>
+            Switch cleanly between Unpaid and Paid bills using the top segmented toggle. The layout adapts to your screen width and font size.
+          </div>
+        </div>
+
+        <div class="help-item">
+          <span class="help-item-icon">
+            <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 17-4-5 4-5M17 7l4 5-4 5M3 12h18"/></svg>
+          </span>
+          <div class="help-item-body">
+            <b>Swipe to mark paid</b>
+            Swipe a bill left or right, or tap its check icon. Paid bills can be marked unpaid again or undone from the bottom bar.
+          </div>
+        </div>
+
+        <div class="help-item">
+          <span class="help-item-icon">
+            <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <div class="help-item-body">
+            <b>Edit or delete details</b>
+            Tap anywhere on a bill or its options icon (⋮) to update its details, or tap the red delete icon and confirm to remove it permanently.
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">Reminders &amp; Backups</div>
+      <div class="m3-card">
+        <div class="help-item">
+          <span class="help-item-icon">
+            <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </span>
+          <div class="help-item-body">
+            <b>Daily reminders</b>
+            Choose your preferred reminder time in Settings (default 9:00 AM) and allow Android notification permission.
+          </div>
+        </div>
+
+        <div class="help-item">
+          <span class="help-item-icon">
+            <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+          </span>
+          <div class="help-item-body">
+            <b>Monthly reset</b>
+            All recurring bills automatically return as unpaid on the 1st of each month.
+          </div>
+        </div>
+
+        <div class="help-item">
+          <span class="help-item-icon">
+            <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+          <div class="help-item-body">
+            <b>Backup &amp; restore</b>
+            Go to Settings → Export backup and choose Downloads, Documents, or Google Drive to save <code>BillSwipe-backup.json</code>. Use Restore backup anytime to import that file.
+          </div>
+        </div>
+      </div>
+
+      <p class="help-footer">BillSwipe — Swipe Bills. Stay on Track.</p>
+    </section>
+  </main>
+
+  <!-- Extended Floating Action Button -->
+  <button type="button" id="addFab" class="fab" aria-label="Add bill" onclick="edit()">
+    <svg class="ms-icon lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <span>Add bill</span>
+  </button>
+
+  <!-- Material 3 Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button type="button" class="nav-item active" data-page="home" aria-current="page" onclick="showPage('home')">
+      <span class="nav-pill">
+        <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-2-2-3 2V4a1 1 0 0 1 1-1Z"/><path d="M9 8h6M9 12h6"/></svg>
+      </span>
+      <span>Bills</span>
+    </button>
+    <button type="button" class="nav-item" data-page="settings" onclick="showPage('settings')">
+      <span class="nav-pill">
+        <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      </span>
+      <span>Settings</span>
+    </button>
+    <button type="button" class="nav-item" data-page="help" onclick="showPage('help')">
+      <span class="nav-pill">
+        <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+      </span>
+      <span>Help</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Modal Navigation Drawer -->
+<div id="menuBackdrop" class="drawer-backdrop" onclick="closeMenu()" hidden></div>
+<nav id="sideMenu" class="drawer" aria-label="Navigation" hidden>
+  <div class="drawer-head">
+    <img src="billmate-icon.png" alt="">
+    <div>
+      <h2>BillSwipe</h2>
+      <small>SWIPE BILLS. STAY ON TRACK.</small>
+    </div>
+  </div>
+  <div class="drawer-nav">
+    <button type="button" class="drawer-item active" data-page="home" onclick="showPage('home')">
+      <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-2-2-3 2V4a1 1 0 0 1 1-1Z"/><path d="M9 8h6M9 12h6"/></svg>
+      <span>Bills</span>
+    </button>
+    <button type="button" class="drawer-item" data-page="settings" onclick="showPage('settings')">
+      <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      <span>Settings</span>
+    </button>
+    <button type="button" class="drawer-item" data-page="help" onclick="showPage('help')">
+      <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+      <span>Help &amp; prices</span>
+    </button>
+    <div class="drawer-divider"></div>
+  </div>
+  <div class="drawer-foot">
+    <p>All bills stay privately on this device. Export a JSON backup anytime from Settings.</p>
+    <button type="button" class="btn btn-tonal drawer-close-btn" onclick="closeMenu()">Close menu</button>
+  </div>
+</nav>
+
+<!-- Add / Edit Bill Dialog -->
+<dialog id="dlg" aria-labelledby="title">
+  <form id="form">
+    <div class="dlg-header">
+      <span class="dlg-icon">
+        <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-2-2-3 2V4a1 1 0 0 1 1-1Z"/><path d="M9 8h6M9 12h4"/></svg>
+      </span>
+      <h2 id="title">Add bill</h2>
+    </div>
+
+    <div class="field">
+      <label for="name">Bill name</label>
+      <input id="name" class="m3-input" required maxlength="70" placeholder="e.g. Electricity, Wi-Fi, Rent">
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="amount">Amount (₹)</label>
+        <div class="input-wrap">
+          <span class="input-prefix" aria-hidden="true">₹</span>
+          <input id="amount" class="m3-input has-prefix" type="number" min="0" step=".01" inputmode="decimal" placeholder="0" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="day">Due day (1–31)</label>
+        <input id="day" class="m3-input" type="number" min="1" max="31" inputmode="numeric" value="5" required>
+      </div>
+    </div>
+
+    <div class="dlg-actions">
+      <button type="button" class="btn-danger-icon" id="delete" onclick="removeBill()" aria-label="Delete bill" title="Delete bill" hidden>
+        <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+      </button>
+      <div class="dlg-actions-right">
+        <button class="btn btn-text" type="button" onclick="el('dlg').close()">Cancel</button>
+        <button class="btn btn-filled" type="submit">Save</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Delete Confirmation Dialog -->
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+  <div class="dlg-header">
+    <span class="dlg-icon danger">
+      <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+    </span>
+    <h2 id="confirmTitle">Delete this bill?</h2>
+  </div>
+  <p id="confirmMessage" class="dlg-body">This recurring bill and its payment history will be removed.</p>
+  <div class="dlg-actions end">
+    <button type="button" class="btn btn-text" onclick="cancelDelete()">Cancel</button>
+    <button type="button" class="btn btn-danger" onclick="confirmDelete()">Delete bill</button>
+  </div>
+</dialog>
+
+<!-- Restore Backup Confirmation Dialog -->
+<dialog id="restoreDialog" aria-labelledby="restoreTitle">
+  <div class="dlg-header">
+    <span class="dlg-icon">
+      <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+    </span>
+    <h2 id="restoreTitle">Restore backup?</h2>
+  </div>
+  <p id="restoreMessage" class="dlg-body">Replace bills currently saved on this device with the selected backup?</p>
+  <div class="dlg-actions end">
+    <button type="button" class="btn btn-text" onclick="cancelRestore()">Cancel</button>
+    <button type="button" class="btn btn-filled" onclick="confirmRestore()">Restore</button>
+  </div>
+</dialog>
+
+<!-- Material 3 Snackbar -->
+<div id="toast" class="toast" role="status" aria-live="polite" hidden>
+  <span id="toastText"></span>
+  <button type="button" id="toastAction" class="toast-action" hidden></button>
+</div>
+
+<script>
+const get = (k, d) => JSON.parse(localStorage.getItem(k) || JSON.stringify(d));
+const billsKey = 'bills-recurring-v1';
+const paidKey = 'bills-paid-v1';
+let bills = get(billsKey, []);
+let paid = get(paidKey, {});
+let viewPaid = false;
+let currentPage = 'home';
+let editing = null;
+let pendingDeleteId = null;
+let pendingRestoreData = null;
+
 // Prefer restored native Android backup over an empty WebView localStorage.
 // This must run before the first Android.sync() call.
-if(window.Android && Android.getSavedData){
- try {
-  const restored=Android.getSavedData();
-  if(restored){
-   const obj=JSON.parse(restored);
-   if(Array.isArray(obj.bills) && obj.paid && typeof obj.paid==='object' && !Array.isArray(obj.paid)){
-    bills=obj.bills;paid=obj.paid;
-    localStorage.setItem(billsKey,JSON.stringify(bills));
-    localStorage.setItem(paidKey,JSON.stringify(paid));
-   }
+if (window.Android && Android.getSavedData) {
+  try {
+    const restored = Android.getSavedData();
+    if (restored) {
+      const obj = JSON.parse(restored);
+      if (Array.isArray(obj.bills) && obj.paid && typeof obj.paid === 'object' && !Array.isArray(obj.paid)) {
+        bills = obj.bills;
+        paid = obj.paid;
+        localStorage.setItem(billsKey, JSON.stringify(bills));
+        localStorage.setItem(paidKey, JSON.stringify(paid));
+      }
+    }
+  } catch (e) {
+    console.warn('Could not load Android backup', e);
   }
- }catch(e){console.warn('Could not load Android backup',e)}
-}const el=id=>document.getElementById(id),monthKey=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')},money=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});function save(){localStorage.setItem(billsKey,JSON.stringify(bills));localStorage.setItem(paidKey,JSON.stringify(paid));if(window.Android)Android.sync(JSON.stringify(bills),JSON.stringify(paid))}function isPaid(b){return (paid[monthKey()]||[]).includes(b.id)}function mark(id){let k=monthKey();paid[k]??=[];paid[k]=paid[k].includes(id)?paid[k].filter(x=>x!==id):[...paid[k],id];save();render()}function openMenu(){el('menuBackdrop').hidden=false;el('sideMenu').hidden=false;document.querySelector('.menu-button').setAttribute('aria-expanded','true')}function closeMenu(){el('menuBackdrop').hidden=true;el('sideMenu').hidden=true;document.querySelector('.menu-button').setAttribute('aria-expanded','false')}function showPage(page){closeMenu();const home=page==='home';el('homePage').hidden=!home;el('settingsPage').hidden=page!=='settings';el('helpPage').hidden=page!=='help';el('list').hidden=!home;el('homeHints').hidden=!home;if(home)render()}function setView(p){viewPaid=p;render()}function render(){let now=new Date();el('month').textContent=now.toLocaleDateString('en-IN',{month:'long',year:'numeric'});el('total').textContent=money(bills.filter(b=>!isPaid(b)).reduce((s,b)=>s+b.amount,0));el('progress').textContent=bills.filter(isPaid).length+'/'+bills.length;el('paidTab').className=viewPaid?'active':'muted';el('unpaidTab').className=viewPaid?'muted':'active';let list=el('list');list.replaceChildren();let shown=bills.filter(b=>isPaid(b)===viewPaid).sort((a,b)=>a.day-b.day);if(!shown.length){list.innerHTML='<div class="empty">'+(viewPaid?'Nothing paid yet':'All caught up! Add a bill to begin.')+'</div>';return}for(let b of shown){let d=document.createElement('div');d.className='bill';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','Open details for '+b.name);d.addEventListener('click',e=>{if(e.target.closest('button')||d.dataset.swiped==='true')return;edit(b.id)});d.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===d){e.preventDefault();edit(b.id)}});let info=document.createElement('div');info.className='info';let name=document.createElement('b');name.textContent=b.name;let due=document.createElement('small');due.textContent='Due on day '+b.day+' of every month';info.append(name,due);let amount=document.createElement('strong');amount.textContent=money(b.amount);let toggle=document.createElement('button');toggle.textContent=viewPaid?'↩':'💸';toggle.className=viewPaid?'muted':'paid-action';toggle.setAttribute('aria-label',viewPaid?'Mark unpaid':'Mark paid');toggle.onclick=e=>{e.stopPropagation();mark(b.id)};let options=document.createElement('button');options.className='muted';options.textContent='⋯';options.onclick=e=>{e.stopPropagation();edit(b.id)};d.append(info,amount,toggle,options);list.append(d);let x=0,y=0;d.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});d.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.4){d.dataset.swiped='true';d.classList.add(dx>0?'swipe-right':'swipe-left');setTimeout(()=>mark(b.id),210)}},{passive:true})}}function edit(id=null){editing=id;let b=bills.find(x=>x.id===id);el('title').textContent=b?'Edit bill':'Add bill';el('name').value=b?.name||'';el('amount').value=b?.amount??'';el('day').value=b?.day||5;el('delete').hidden=!b;
-// A detail view should not summon Android's soft keyboard. The user can
-// still tap any input to edit it. New bills intentionally focus the name.
-if(b){
-  const active=document.activeElement;
-  if(active && typeof active.blur==='function') active.blur();
-  el('dlg').showModal();
-  const cancel=el('form').querySelector('button[onclick*="dlg.close"]');
-  if(cancel) cancel.focus({preventScroll:true});
-}else{
-  el('dlg').showModal();
-  requestAnimationFrame(()=>el('name').focus({preventScroll:true}));
-}}el('form').onsubmit=e=>{e.preventDefault();let b={id:editing||crypto.randomUUID(),name:el('name').value.trim(),amount:Number(el('amount').value),day:Number(el('day').value)};if(!b.name||b.day<1||b.day>31)return;bills=editing?bills.map(x=>x.id===editing?b:x):[...bills,b];save();el('dlg').close();render()};function removeBill(){if(editing===null)return;pendingDeleteId=editing;const bill=bills.find(b=>String(b.id)===String(pendingDeleteId));el('confirmMessage').textContent='Delete '+(bill?.name||'this bill')+' permanently? Its payment history will also be removed.';el('dlg').close();el('confirmDialog').showModal()}function cancelDelete(){pendingDeleteId=null;el('confirmDialog').close()}function confirmDelete(){if(pendingDeleteId===null)return;const id=String(pendingDeleteId);bills=bills.filter(b=>String(b.id)!==id);for(const month of Object.keys(paid)){if(Array.isArray(paid[month]))paid[month]=paid[month].filter(x=>String(x)!==id)}pendingDeleteId=null;editing=null;save();el('confirmDialog').close();render()}function saveReminderTime(){
- let value=el('reminderTime').value;
- if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)){alert('Choose a valid reminder time.');return}
- localStorage.setItem('billmate-reminder-time',value);
- if(window.Android){let [hour,minute]=value.split(':').map(Number);Android.setReminderTime(hour,minute)}
- el('reminderStatus').textContent='Saved: '+new Date('2000-01-01T'+value+':00').toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' every day.';
 }
-function exportBills(){
- const payload={format:'billmate-backup-v1',bills,paid,reminderTime:el('reminderTime').value||'09:00'};
- const json=JSON.stringify(payload,null,2);
- if(window.Android && Android.exportBackup){Android.exportBackup(json);return}
- const blob=new Blob([json],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BillSwipe-backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
- showToast('Backup download started. Check your Downloads folder.');
-}
-function showToast(message){const toast=el('toast');toast.textContent=message;toast.hidden=false;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.hidden=true,3400)}
 
-async function importBills(event){
- const file=event.target.files?.[0];if(!file)return;
- try{
-  const data=JSON.parse(await file.text());
-  if(!Array.isArray(data.bills)||!data.paid||typeof data.paid!=='object'||Array.isArray(data.paid))throw Error('Invalid BillSwipe backup');
-  if(!confirm('Restore this backup and replace bills currently saved on this device?'))return;
-  bills=data.bills;paid=data.paid;save();
-  if(/^([01]\d|2[0-3]):[0-5]\d$/.test(data.reminderTime||'')){el('reminderTime').value=data.reminderTime;saveReminderTime()}
-  render();alert('BillSwipe backup restored.');
- }catch(e){alert('Could not restore backup: '+e.message)}finally{event.target.value=''}
+const el = id => document.getElementById(id);
+const monthKey = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+};
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+
+function save() {
+  localStorage.setItem(billsKey, JSON.stringify(bills));
+  localStorage.setItem(paidKey, JSON.stringify(paid));
+  if (window.Android) Android.sync(JSON.stringify(bills), JSON.stringify(paid));
 }
-function loadReminderTime(){
- let value=window.Android?Android.getReminderTime():(localStorage.getItem('billmate-reminder-time')||'09:00');
- el('reminderTime').value=value;
- el('reminderStatus').textContent='Daily at '+new Date('2000-01-01T'+value+':00').toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'.';
+
+function isPaid(b) {
+  return (paid[monthKey()] || []).includes(b.id);
 }
-function check(){if(!('Notification'in window)||Notification.permission!=='granted')return;let n=new Date(),today=n.getDate(),key='alert-'+n.toDateString();if(sessionStorage.getItem(key))return;let due=bills.filter(b=>!isPaid(b)&&b.day<=today);if(due.length){new Notification('Bills due',{body:due.map(b=>b.name).join(', ')});sessionStorage.setItem(key,'1')}}loadReminderTime();render();if(window.Android)Android.sync(JSON.stringify(bills),JSON.stringify(paid));else check();document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();check()}});setInterval(()=>{render();check()},60000);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></html>
+
+// Inline SVG helper for crisp offline Material-style icons
+const ICONS = {
+  check: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+  undo: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+  more: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>',
+  power: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>',
+  wifi: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>',
+  mobile: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>',
+  home: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1Z"/></svg>',
+  water: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0Z"/></svg>',
+  gas: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/></svg>',
+  card: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>',
+  media: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3V9Z"/></svg>',
+  shield: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+  receipt: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-2-2-3 2V4a1 1 0 0 1 1-1Z"/><path d="M9 8h6M9 12h4"/></svg>',
+  celebrate: '<svg class="ms-icon lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>',
+  inbox: '<svg class="ms-icon lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-2-2-3 2V4a1 1 0 0 1 1-1Z"/><path d="M9 8h6M9 12h6"/></svg>',
+  plus: '<svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+};
+
+function categoryFor(name) {
+  const s = (name || '').toLowerCase();
+  if (/electric|power|bescom|eb\b|mseb|tata power|adani|current|energy/.test(s)) return { cls: 'cat-power', icon: ICONS.power };
+  if (/wi-?fi|internet|broadband|fiber|fibre|jiofiber|act\b|hathway|net\b/.test(s)) return { cls: 'cat-wifi', icon: ICONS.wifi };
+  if (/mobile|phone|recharge|airtel|jio|vi\b|bsnl|sim|prepaid|postpaid/.test(s)) return { cls: 'cat-mobile', icon: ICONS.mobile };
+  if (/rent|house|home|flat|lease|maint|society|apartment/.test(s)) return { cls: 'cat-home', icon: ICONS.home };
+  if (/water|tanker|jal\b|bwssb/.test(s)) return { cls: 'cat-water', icon: ICONS.water };
+  if (/gas|lpg|cylinder|indane|hp gas|bharat gas|piped/.test(s)) return { cls: 'cat-gas', icon: ICONS.gas };
+  if (/card|emi|loan|credit|hdfc|icici|sbi|axis|kotak/.test(s)) return { cls: 'cat-card', icon: ICONS.card };
+  if (/netflix|prime|spotify|hotstar|youtube|ott|tv\b|dth|cable|disney|apple|music|sub/.test(s)) return { cls: 'cat-media', icon: ICONS.media };
+  if (/insur|lic|health|policy|gym|school|tuition|fee/.test(s)) return { cls: 'cat-shield', icon: ICONS.shield };
+  return { cls: 'cat-default', icon: ICONS.receipt };
+}
+
+function dueBadge(bill, paidState) {
+  if (paidState) return { cls: 'paid', text: 'Paid' };
+  const now = new Date();
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const effDay = Math.min(Math.max(1, Number(bill.day) || 1), daysInMonth);
+  const diff = effDay - now.getDate();
+  if (diff < 0) return { cls: 'overdue', text: 'Overdue' };
+  if (diff === 0) return { cls: 'today', text: 'Due today' };
+  if (diff <= 5) return { cls: 'soon', text: 'In ' + diff + 'd' };
+  return null;
+}
+
+function showToast(message, actionLabel, actionFn) {
+  const toast = el('toast');
+  const text = el('toastText');
+  const btn = el('toastAction');
+  text.textContent = message;
+  if (actionLabel && typeof actionFn === 'function') {
+    btn.textContent = actionLabel;
+    btn.hidden = false;
+    btn.onclick = () => {
+      toast.hidden = true;
+      clearTimeout(window.toastTimer);
+      actionFn();
+    };
+  } else {
+    btn.hidden = true;
+    btn.onclick = null;
+  }
+  toast.classList.toggle('above-fab', currentPage === 'home');
+  toast.hidden = false;
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => { toast.hidden = true; }, actionLabel ? 4200 : 3400);
+}
+
+function mark(id, allowUndo = true) {
+  const k = monthKey();
+  const bill = bills.find(b => b.id === id);
+  paid[k] ??= [];
+  const wasPaid = paid[k].includes(id);
+  paid[k] = wasPaid ? paid[k].filter(x => x !== id) : [...paid[k], id];
+  save();
+  render();
+  if (allowUndo && bill) {
+    showToast(
+      wasPaid ? bill.name + ' moved to unpaid' : bill.name + ' marked paid',
+      'Undo',
+      () => mark(id, false)
+    );
+  }
+}
+
+function openMenu() {
+  el('menuBackdrop').hidden = false;
+  el('sideMenu').hidden = false;
+  document.querySelectorAll('.menu-button').forEach(b => b.setAttribute('aria-expanded', 'true'));
+}
+
+function closeMenu() {
+  el('menuBackdrop').hidden = true;
+  el('sideMenu').hidden = true;
+  document.querySelectorAll('.menu-button').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+
+function showPage(page) {
+  closeMenu();
+  currentPage = page;
+  const home = page === 'home';
+  el('homePage').hidden = !home;
+  el('settingsPage').hidden = page !== 'settings';
+  el('helpPage').hidden = page !== 'help';
+  el('addFab').hidden = !home;
+
+  // Update header layout for sub-pages
+  const header = el('appHeader');
+  header.classList.toggle('subpage', !home);
+  el('homeHeaderRow').hidden = !home;
+  el('subHeaderRow').hidden = home;
+  el('headerMeta').hidden = !home;
+  el('contentArea').classList.toggle('subpage-pad', !home);
+  if (!home) {
+    el('subPageTitle').textContent = page === 'settings' ? 'Settings' : 'Help & prices';
+  }
+
+  // Sync active nav indicators
+  document.querySelectorAll('[data-page]').forEach(node => {
+    const active = node.dataset.page === page;
+    node.classList.toggle('active', active);
+    if (active) node.setAttribute('aria-current', 'page');
+    else node.removeAttribute('aria-current');
+  });
+
+  if (home) render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function setView(p) {
+  viewPaid = p;
+  render();
+}
+
+function render() {
+  const now = new Date();
+  el('month').textContent = now.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+
+  const paidItems = bills.filter(isPaid);
+  const unpaidItems = bills.filter(b => !isPaid(b));
+  const remaining = unpaidItems.reduce((s, b) => s + Number(b.amount || 0), 0);
+  const pct = bills.length ? Math.round((paidItems.length / bills.length) * 100) : 0;
+
+  el('total').textContent = money(remaining);
+  el('progress').textContent = paidItems.length + '/' + bills.length;
+  el('unpaidCount').textContent = String(unpaidItems.length);
+  el('paidCount').textContent = String(paidItems.length);
+
+  el('progressPct').textContent = pct + '%';
+  el('progressFill').style.width = pct + '%';
+  el('progressFill').classList.toggle('complete', bills.length > 0 && unpaidItems.length === 0);
+  el('paidBox').classList.toggle('all-done', bills.length > 0 && unpaidItems.length === 0);
+  el('progressTrack').setAttribute('aria-valuenow', String(pct));
+  if (!bills.length) el('progressCaption').textContent = 'Add your recurring bills to begin';
+  else if (!unpaidItems.length) el('progressCaption').textContent = 'All bills settled for this month';
+  else el('progressCaption').textContent = unpaidItems.length + ' bill' + (unpaidItems.length === 1 ? '' : 's') + ' left to pay';
+
+  el('paidTab').className = 'seg-btn' + (viewPaid ? ' active' : '');
+  el('paidTab').setAttribute('aria-selected', String(viewPaid));
+  el('unpaidTab').className = 'seg-btn' + (viewPaid ? '' : ' active');
+  el('unpaidTab').setAttribute('aria-selected', String(!viewPaid));
+
+  const list = el('list');
+  list.replaceChildren();
+  const shown = (viewPaid ? paidItems : unpaidItems).sort((a, b) => a.day - b.day);
+
+  if (!shown.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    const isCaughtUp = !viewPaid && bills.length > 0;
+    empty.innerHTML =
+      '<div class="empty-icon' + (isCaughtUp ? ' success' : '') + '">' +
+      (viewPaid || isCaughtUp ? ICONS.celebrate : ICONS.inbox) +
+      '</div>' +
+      '<h3>' + (viewPaid ? 'Nothing paid yet' : isCaughtUp ? 'All caught up!' : 'No bills added yet') + '</h3>' +
+      '<p>' + (viewPaid
+        ? 'Swipe a bill on the Unpaid tab when you pay it and it will appear here.'
+        : isCaughtUp
+          ? 'Every recurring bill for this month is marked paid. Enjoy the peace of mind!'
+          : 'Track electricity, rent, Wi-Fi, and other monthly bills in one place.') + '</p>' +
+      (!viewPaid && !isCaughtUp ? '<button type="button" class="btn btn-filled" onclick="edit()">' + ICONS.plus + ' Add your first bill</button>' : '');
+    list.append(empty);
+    return;
+  }
+
+  for (const b of shown) {
+    const slot = document.createElement('div');
+    slot.className = 'bill-slot' + (viewPaid ? ' mode-unpay' : '');
+
+    const bg = document.createElement('div');
+    bg.className = 'swipe-bg';
+    const cueHtml = '<span class="swipe-cue">' + (viewPaid ? ICONS.undo + ' Unpaid' : ICONS.check + ' Mark paid') + '</span>';
+    bg.innerHTML = cueHtml + cueHtml;
+
+    const d = document.createElement('div');
+    d.className = 'bill' + (viewPaid ? ' is-paid' : '');
+
+    const tap = document.createElement('button');
+    tap.type = 'button';
+    tap.className = 'bill-tap';
+    tap.setAttribute('aria-label', 'Open details for ' + b.name);
+    tap.addEventListener('click', () => {
+      if (d.dataset.swiped === 'true') return;
+      edit(b.id);
+    });
+
+    const cat = categoryFor(b.name);
+    const avatar = document.createElement('div');
+    avatar.className = 'bill-avatar ' + cat.cls;
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.innerHTML = cat.icon;
+
+    const info = document.createElement('div');
+    info.className = 'info';
+    const name = document.createElement('b');
+    name.className = 'bill-name';
+    name.textContent = b.name;
+
+    const subRow = document.createElement('div');
+    subRow.className = 'bill-sub-row';
+    const due = document.createElement('span');
+    due.className = 'bill-due';
+    due.textContent = 'Day ' + b.day + ' · Monthly';
+    subRow.append(due);
+
+    const badge = dueBadge(b, viewPaid);
+    if (badge) {
+      const pill = document.createElement('span');
+      pill.className = 'status-pill ' + badge.cls;
+      pill.textContent = badge.text;
+      subRow.append(pill);
+    }
+
+    info.append(name, subRow);
+
+    const amount = document.createElement('strong');
+    amount.className = 'bill-amount';
+    amount.textContent = money(b.amount);
+
+    tap.append(avatar, info, amount);
+
+    const actions = document.createElement('div');
+    actions.className = 'bill-actions';
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'bill-action-btn ' + (viewPaid ? 'mark-unpaid' : 'mark-paid');
+    toggle.setAttribute('aria-label', viewPaid ? 'Mark unpaid' : 'Mark paid');
+    toggle.title = viewPaid ? 'Mark unpaid' : 'Mark paid';
+    toggle.innerHTML = viewPaid ? ICONS.undo : ICONS.check;
+    toggle.onclick = e => { e.stopPropagation(); mark(b.id); };
+
+    const options = document.createElement('button');
+    options.type = 'button';
+    options.className = 'bill-action-btn more';
+    options.setAttribute('aria-label', 'Edit ' + b.name);
+    options.title = 'Edit bill';
+    options.innerHTML = ICONS.more;
+    options.onclick = e => { e.stopPropagation(); edit(b.id); };
+
+    actions.append(toggle, options);
+    d.append(tap, actions);
+    slot.append(bg, d);
+    list.append(slot);
+
+    // Smooth real-time swipe-to-pay tracking
+    let startX = 0, startY = 0, dx = 0, swiping = false, locked = false;
+    d.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      dx = 0;
+      swiping = false;
+      locked = false;
+      d.dataset.swiped = 'false';
+    }, { passive: true });
+
+    d.addEventListener('touchmove', e => {
+      const mx = e.touches[0].clientX - startX;
+      const my = e.touches[0].clientY - startY;
+      if (!locked && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        locked = true;
+        swiping = Math.abs(mx) > Math.abs(my) * 1.25;
+        if (swiping) d.classList.add('dragging');
+      }
+      if (!swiping) return;
+      dx = mx;
+      d.style.transform = 'translateX(' + dx + 'px)';
+      bg.style.opacity = String(Math.min(1, Math.abs(dx) / 72));
+    }, { passive: true });
+
+    const finishSwipe = () => {
+      d.classList.remove('dragging');
+      if (swiping && Math.abs(dx) > 80) {
+        d.dataset.swiped = 'true';
+        d.style.transform = '';
+        bg.style.opacity = '1';
+        d.classList.add(dx > 0 ? 'swipe-right' : 'swipe-left');
+        setTimeout(() => mark(b.id), 210);
+      } else {
+        d.style.transform = '';
+        bg.style.opacity = '0';
+      }
+      swiping = false;
+      locked = false;
+      dx = 0;
+    };
+    d.addEventListener('touchend', finishSwipe, { passive: true });
+    d.addEventListener('touchcancel', finishSwipe, { passive: true });
+  }
+}
+
+function edit(id = null) {
+  editing = id;
+  const b = bills.find(x => x.id === id);
+  el('title').textContent = b ? 'Edit bill' : 'Add bill';
+  el('name').value = b?.name || '';
+  el('amount').value = b?.amount ?? '';
+  el('day').value = b?.day || 5;
+  el('delete').hidden = !b;
+
+  // A detail view should not summon Android's soft keyboard. The user can
+  // still tap any input to edit it. New bills intentionally focus the name.
+  if (b) {
+    const active = document.activeElement;
+    if (active && typeof active.blur === 'function') active.blur();
+    el('dlg').showModal();
+    const cancel = el('form').querySelector('button[onclick*="dlg.close"]');
+    if (cancel) cancel.focus({ preventScroll: true });
+  } else {
+    el('dlg').showModal();
+    requestAnimationFrame(() => el('name').focus({ preventScroll: true }));
+  }
+}
+
+el('form').onsubmit = e => {
+  e.preventDefault();
+  const b = {
+    id: editing || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
+    name: el('name').value.trim(),
+    amount: Number(el('amount').value),
+    day: Number(el('day').value)
+  };
+  if (!b.name || b.day < 1 || b.day > 31) return;
+  bills = editing ? bills.map(x => x.id === editing ? b : x) : [...bills, b];
+  save();
+  el('dlg').close();
+  render();
+  showToast(editing ? 'Bill updated' : b.name + ' added');
+};
+
+function removeBill() {
+  if (editing === null) return;
+  pendingDeleteId = editing;
+  const bill = bills.find(b => String(b.id) === String(pendingDeleteId));
+  el('confirmMessage').textContent = 'Delete ' + (bill?.name || 'this bill') + ' permanently? Its payment history will also be removed.';
+  el('dlg').close();
+  el('confirmDialog').showModal();
+}
+
+function cancelDelete() {
+  pendingDeleteId = null;
+  el('confirmDialog').close();
+}
+
+function confirmDelete() {
+  if (pendingDeleteId === null) return;
+  const id = String(pendingDeleteId);
+  const removed = bills.find(b => String(b.id) === id);
+  bills = bills.filter(b => String(b.id) !== id);
+  for (const month of Object.keys(paid)) {
+    if (Array.isArray(paid[month])) paid[month] = paid[month].filter(x => String(x) !== id);
+  }
+  pendingDeleteId = null;
+  editing = null;
+  save();
+  el('confirmDialog').close();
+  render();
+  if (removed) showToast(removed.name + ' deleted');
+}
+
+function saveReminderTime(silent = false) {
+  const value = el('reminderTime').value;
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) {
+    showToast('Choose a valid reminder time.');
+    return;
+  }
+  localStorage.setItem('billmate-reminder-time', value);
+  if (window.Android) {
+    const [hour, minute] = value.split(':').map(Number);
+    Android.setReminderTime(hour, minute);
+  }
+  const formatted = new Date('2000-01-01T' + value + ':00').toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+  el('reminderStatus').textContent = 'Saved: ' + formatted + ' every day for unpaid bills.';
+  if (!silent) showToast('Daily reminder set for ' + formatted);
+}
+
+function exportBills() {
+  const payload = { format: 'billmate-backup-v1', bills, paid, reminderTime: el('reminderTime').value || '09:00' };
+  const json = JSON.stringify(payload, null, 2);
+  if (window.Android && Android.exportBackup) {
+    Android.exportBackup(json);
+    return;
+  }
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'BillSwipe-backup.json';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  showToast('Backup download started. Check your Downloads folder.');
+}
+
+async function importBills(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!Array.isArray(data.bills) || !data.paid || typeof data.paid !== 'object' || Array.isArray(data.paid)) {
+      throw Error('Invalid BillSwipe backup');
+    }
+    pendingRestoreData = data;
+    el('restoreMessage').textContent = 'Restore ' + data.bills.length + ' bill' + (data.bills.length === 1 ? '' : 's') + ' from this backup? Bills currently saved on this device will be replaced.';
+    el('restoreDialog').showModal();
+  } catch (e) {
+    showToast('Could not restore backup: ' + e.message);
+  } finally {
+    event.target.value = '';
+  }
+}
+
+function cancelRestore() {
+  pendingRestoreData = null;
+  el('restoreDialog').close();
+}
+
+function confirmRestore() {
+  if (!pendingRestoreData) return;
+  const data = pendingRestoreData;
+  pendingRestoreData = null;
+  el('restoreDialog').close();
+  bills = data.bills;
+  paid = data.paid;
+  save();
+  if (/^([01]\d|2[0-3]):[0-5]\d$/.test(data.reminderTime || '')) {
+    el('reminderTime').value = data.reminderTime;
+    saveReminderTime(true);
+  }
+  render();
+  showToast('BillSwipe backup restored (' + bills.length + ' bills).');
+}
+
+function loadReminderTime() {
+  const value = window.Android ? Android.getReminderTime() : (localStorage.getItem('billmate-reminder-time') || '09:00');
+  el('reminderTime').value = value;
+  const formatted = new Date('2000-01-01T' + value + ':00').toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+  el('reminderStatus').textContent = 'Daily at ' + formatted + ' for unpaid bills.';
+}
+
+// Allow Android back button integration
+window.__billswipeHandleBack = function() {
+  if (el('restoreDialog').open) { cancelRestore(); return true; }
+  if (el('confirmDialog').open) { cancelDelete(); return true; }
+  if (el('dlg').open) { el('dlg').close(); return true; }
+  if (!el('sideMenu').hidden) { closeMenu(); return true; }
+  if (currentPage !== 'home') { showPage('home'); return true; }
+  return false;
+};
+
+function check() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const n = new Date(), today = n.getDate(), key = 'alert-' + n.toDateString();
+  if (sessionStorage.getItem(key)) return;
+  const due = bills.filter(b => !isPaid(b) && b.day <= today);
+  if (due.length) {
+    new Notification('Bills due', { body: due.map(b => b.name).join(', ') });
+    sessionStorage.setItem(key, '1');
+  }
+}
+
+loadReminderTime();
+render();
+if (window.Android) Android.sync(JSON.stringify(bills), JSON.stringify(paid));
+else check();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { render(); check(); }
+});
+setInterval(() => { render(); check(); }, 60000);
+</script>
+</body>
+</html>
