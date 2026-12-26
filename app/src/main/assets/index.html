@@ -263,6 +263,22 @@ input:focus-visible,
   font-weight: 500;
   letter-spacing: 0.01em;
   backdrop-filter: blur(4px);
+  line-height: inherit;
+  transition: background-color .16s ease, transform .12s ease;
+}
+
+.month-chip:hover {
+  background: rgba(255, 255, 255, .24);
+}
+
+.month-chip:active {
+  background: rgba(255, 255, 255, .30);
+  transform: scale(.97);
+}
+
+.month-chip:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
 }
 
 .icon-btn {
@@ -1427,6 +1443,138 @@ dialog::backdrop {
   margin-left: auto;
 }
 
+/* Monthly Paid History Dialog */
+.history-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--md-success-container);
+  color: var(--md-on-success-container);
+  margin-bottom: 14px;
+}
+
+.history-summary-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  opacity: .86;
+}
+
+.history-summary-val {
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(50dvh, 380px);
+  overflow-y: auto;
+  padding-right: 2px;
+  overscroll-behavior: contain;
+}
+
+.history-row {
+  flex: 0 0 auto;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--r-sm);
+  background: var(--md-surface);
+  overflow: hidden;
+  transition: background-color .15s ease;
+}
+
+.history-row-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  text-align: left;
+  background: transparent;
+}
+
+.history-row-btn:not(:disabled):hover {
+  background: var(--md-surface-low);
+}
+
+.history-row-btn:disabled {
+  cursor: default;
+}
+
+.history-month-meta {
+  min-width: 0;
+}
+
+.history-month-name {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  line-height: 1.25;
+}
+
+.history-month-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+  margin-top: 2px;
+}
+
+.history-month-amt {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-success);
+  white-space: nowrap;
+}
+
+.history-month-amt.zero {
+  color: var(--md-outline);
+  font-weight: 600;
+}
+
+.history-breakdown {
+  border-top: 1px solid var(--md-surface-highest);
+  background: var(--md-surface-lowest);
+  padding: 8px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.history-item-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--md-on-surface-variant);
+}
+
+.history-item-line strong {
+  color: var(--md-on-surface);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.history-empty {
+  padding: 22px 12px;
+  text-align: center;
+  color: var(--md-on-surface-variant);
+  font-size: 13.5px;
+  line-height: 1.5;
+  background: var(--md-surface-low);
+  border-radius: var(--r-md);
+}
+
 /* ==========================================================================
    Material 3 Snackbar (Toast)
    ========================================================================== */
@@ -1536,10 +1684,10 @@ dialog::backdrop {
     </div>
 
     <div class="header-meta" id="headerMeta">
-      <span class="month-chip">
+      <button type="button" class="month-chip" id="monthBtn" aria-haspopup="dialog" aria-controls="historyDialog" aria-label="View paid amounts for past months" onclick="openHistory()">
         <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         <span id="month"></span>
-      </span>
+      </button>
     </div>
   </header>
 
@@ -1890,6 +2038,24 @@ dialog::backdrop {
   </div>
 </dialog>
 
+<!-- Past Months Paid History Dialog -->
+<dialog id="historyDialog" aria-labelledby="historyTitle">
+  <div class="dlg-header">
+    <span class="dlg-icon">
+      <svg class="ms-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    </span>
+    <h2 id="historyTitle">Paid history</h2>
+  </div>
+  <div id="historySummary" class="history-summary" hidden>
+    <span id="historySummaryLabel" class="history-summary-label">Jan – Nov total</span>
+    <b id="historySummaryTotal" class="history-summary-val">₹0</b>
+  </div>
+  <div id="historyList" class="history-list"></div>
+  <div class="dlg-actions end">
+    <button type="button" class="btn btn-tonal" onclick="el('historyDialog').close()">Close</button>
+  </div>
+</dialog>
+
 <!-- Material 3 Snackbar -->
 <div id="toast" class="toast" role="status" aria-live="polite" hidden>
   <span id="toastText"></span>
@@ -1900,8 +2066,11 @@ dialog::backdrop {
 const get = (k, d) => JSON.parse(localStorage.getItem(k) || JSON.stringify(d));
 const billsKey = 'bills-recurring-v1';
 const paidKey = 'bills-paid-v1';
+const historyKey = 'bills-history-v1';
 let bills = get(billsKey, []);
 let paid = get(paidKey, {});
+let monthlyHistory = get(historyKey, {});
+if (!monthlyHistory || typeof monthlyHistory !== 'object' || Array.isArray(monthlyHistory)) monthlyHistory = {};
 let viewPaid = false;
 let currentPage = 'home';
 let editing = null;
@@ -1926,17 +2095,62 @@ if (window.Android && Android.getSavedData) {
     console.warn('Could not load Android backup', e);
   }
 }
+if (window.Android && Android.getSavedHistory) {
+  try {
+    const restoredHist = Android.getSavedHistory();
+    if (restoredHist) {
+      const histObj = JSON.parse(restoredHist);
+      if (histObj && typeof histObj === 'object' && !Array.isArray(histObj)) {
+        monthlyHistory = histObj;
+        localStorage.setItem(historyKey, JSON.stringify(monthlyHistory));
+      }
+    }
+  } catch (e) {
+    console.warn('Could not load Android monthly history', e);
+  }
+}
 
 const el = id => document.getElementById(id);
-const monthKey = () => {
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-};
+const monthKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
 const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
+function snapshotMonth(key) {
+  const paidIds = Array.isArray(paid[key]) ? paid[key] : [];
+  const items = paidIds
+    .map(id => bills.find(b => String(b.id) === String(id)))
+    .filter(Boolean)
+    .map(b => ({ id: b.id, name: b.name, amount: Number(b.amount || 0) }));
+  const total = items.reduce((s, x) => s + x.amount, 0);
+  return { total, count: items.length, items };
+}
+
+function backfillHistory() {
+  const cur = monthKey();
+  let changed = false;
+  for (const k of Object.keys(paid)) {
+    if (!/^\d{4}-\d{2}$/.test(k)) continue;
+    // Freeze past months once so later bill edits/deletes never overwrite historical totals.
+    if (k < cur && !Object.prototype.hasOwnProperty.call(monthlyHistory, k)) {
+      monthlyHistory[k] = snapshotMonth(k);
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+function persistHistory() {
+  const json = JSON.stringify(monthlyHistory);
+  localStorage.setItem(historyKey, json);
+  if (window.Android && Android.syncHistory) Android.syncHistory(json);
+}
+
 function save() {
+  backfillHistory();
+  const cur = monthKey();
+  monthlyHistory[cur] = snapshotMonth(cur);
   localStorage.setItem(billsKey, JSON.stringify(bills));
   localStorage.setItem(paidKey, JSON.stringify(paid));
+  persistHistory();
   if (window.Android) Android.sync(JSON.stringify(bills), JSON.stringify(paid));
 }
 
@@ -2291,6 +2505,7 @@ el('form').onsubmit = e => {
     day: Number(el('day').value)
   };
   if (!b.name || b.day < 1 || b.day > 31) return;
+  backfillHistory();
   bills = editing ? bills.map(x => x.id === editing ? b : x) : [...bills, b];
   save();
   el('dlg').close();
@@ -2314,6 +2529,7 @@ function cancelDelete() {
 
 function confirmDelete() {
   if (pendingDeleteId === null) return;
+  backfillHistory();
   const id = String(pendingDeleteId);
   const removed = bills.find(b => String(b.id) === id);
   bills = bills.filter(b => String(b.id) !== id);
@@ -2345,7 +2561,16 @@ function saveReminderTime(silent = false) {
 }
 
 function exportBills() {
-  const payload = { format: 'billmate-backup-v1', bills, paid, reminderTime: el('reminderTime').value || '09:00' };
+  backfillHistory();
+  const cur = monthKey();
+  monthlyHistory[cur] = snapshotMonth(cur);
+  const payload = {
+    format: 'billmate-backup-v1',
+    bills,
+    paid,
+    history: monthlyHistory,
+    reminderTime: el('reminderTime').value || '09:00'
+  };
   const json = JSON.stringify(payload, null, 2);
   if (window.Android && Android.exportBackup) {
     Android.exportBackup(json);
@@ -2393,6 +2618,7 @@ function confirmRestore() {
   el('restoreDialog').close();
   bills = data.bills;
   paid = data.paid;
+  monthlyHistory = (data.history && typeof data.history === 'object' && !Array.isArray(data.history)) ? data.history : {};
   save();
   if (/^([01]\d|2[0-3]):[0-5]\d$/.test(data.reminderTime || '')) {
     el('reminderTime').value = data.reminderTime;
@@ -2400,6 +2626,100 @@ function confirmRestore() {
   }
   render();
   showToast('BillSwipe backup restored (' + bills.length + ' bills).');
+}
+
+function openHistory() {
+  if (backfillHistory()) persistHistory();
+  const now = new Date();
+  const year = now.getFullYear();
+  const currentMonthIdx = now.getMonth(); // 0 = Jan, 11 = Dec
+  el('historyTitle').textContent = year + ' Paid History';
+
+  const list = el('historyList');
+  list.replaceChildren();
+  const summary = el('historySummary');
+
+  if (currentMonthIdx === 0) {
+    summary.hidden = true;
+    const empty = document.createElement('div');
+    empty.className = 'history-empty';
+    empty.textContent = 'No past months yet in ' + year + '. Paid totals will appear here starting February ' + year + '.';
+    list.append(empty);
+    el('historyDialog').showModal();
+    return;
+  }
+
+  let ytdTotal = 0;
+  for (let m = currentMonthIdx - 1; m >= 0; m--) {
+    const dt = new Date(year, m, 1);
+    const key = monthKey(dt);
+    const entry = monthlyHistory[key];
+    const items = Array.isArray(entry?.items) ? entry.items : [];
+    const total = Number(entry?.total || 0);
+    const count = Number(entry?.count ?? items.length);
+    ytdTotal += total;
+
+    const row = document.createElement('div');
+    row.className = 'history-row';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'history-row-btn';
+    btn.disabled = items.length === 0;
+    if (items.length > 0) btn.setAttribute('aria-expanded', 'false');
+
+    const meta = document.createElement('div');
+    meta.className = 'history-month-meta';
+    const name = document.createElement('span');
+    name.className = 'history-month-name';
+    name.textContent = dt.toLocaleDateString('en-IN', { month: 'long' });
+    const sub = document.createElement('span');
+    sub.className = 'history-month-sub';
+    sub.textContent = count > 0
+      ? count + ' bill' + (count === 1 ? '' : 's') + ' paid' + (items.length > 0 ? ' · Tap for details' : '')
+      : 'No payments recorded';
+    meta.append(name, sub);
+
+    const amt = document.createElement('strong');
+    amt.className = 'history-month-amt' + (total > 0 ? '' : ' zero');
+    amt.textContent = money(total);
+
+    btn.append(meta, amt);
+    row.append(btn);
+
+    if (items.length > 0) {
+      const breakdown = document.createElement('div');
+      breakdown.className = 'history-breakdown';
+      breakdown.hidden = true;
+      for (const item of items) {
+        const line = document.createElement('div');
+        line.className = 'history-item-line';
+        const nm = document.createElement('span');
+        nm.textContent = item.name || 'Bill';
+        const val = document.createElement('strong');
+        val.textContent = money(item.amount);
+        line.append(nm, val);
+        breakdown.append(line);
+      }
+      btn.addEventListener('click', () => {
+        const open = breakdown.hidden;
+        breakdown.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      row.append(breakdown);
+    }
+
+    list.append(row);
+  }
+
+  const prevMonthShort = new Date(year, currentMonthIdx - 1, 1).toLocaleDateString('en-IN', { month: 'short' });
+  el('historySummaryLabel').textContent = currentMonthIdx === 1
+    ? 'Jan ' + year + ' total'
+    : 'Jan – ' + prevMonthShort + ' ' + year + ' total';
+  el('historySummaryTotal').textContent = money(ytdTotal);
+  summary.hidden = false;
+
+  el('historyDialog').showModal();
 }
 
 function loadReminderTime() {
@@ -2411,6 +2731,7 @@ function loadReminderTime() {
 
 // Allow Android back button integration
 window.__billswipeHandleBack = function() {
+  if (el('historyDialog').open) { el('historyDialog').close(); return true; }
   if (el('restoreDialog').open) { cancelRestore(); return true; }
   if (el('confirmDialog').open) { cancelDelete(); return true; }
   if (el('dlg').open) { el('dlg').close(); return true; }
@@ -2430,14 +2751,25 @@ function check() {
   }
 }
 
+backfillHistory();
+monthlyHistory[monthKey()] = snapshotMonth(monthKey());
+persistHistory();
 loadReminderTime();
 render();
 if (window.Android) Android.sync(JSON.stringify(bills), JSON.stringify(paid));
 else check();
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) { render(); check(); }
+  if (!document.hidden) {
+    if (backfillHistory()) persistHistory();
+    render();
+    check();
+  }
 });
-setInterval(() => { render(); check(); }, 60000);
+setInterval(() => {
+  if (backfillHistory()) persistHistory();
+  render();
+  check();
+}, 60000);
 </script>
 </body>
 </html>

@@ -117,6 +117,13 @@ public class MainActivity extends Activity {
             getSharedPreferences("data", MODE_PRIVATE).edit().putString("bills", bills).putString("paid", paid).apply();
             ReminderReceiver.schedule(MainActivity.this);
         }
+        @JavascriptInterface public String getSavedHistory() {
+            return getSharedPreferences("data", MODE_PRIVATE).getString("history", "");
+        }
+        @JavascriptInterface public void syncHistory(String history) {
+            if (history == null) return;
+            getSharedPreferences("data", MODE_PRIVATE).edit().putString("history", history).apply();
+        }
         @JavascriptInterface public void setReminderTime(int hour, int minute) {
             if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return;
             getSharedPreferences("data", MODE_PRIVATE).edit().putInt("reminder_hour", hour).putInt("reminder_minute", minute).apply();
