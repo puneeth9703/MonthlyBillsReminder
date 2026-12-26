@@ -2001,7 +2001,7 @@ dialog::backdrop {
         <svg class="ms-icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
       </button>
       <div class="dlg-actions-right">
-        <button class="btn btn-text" type="button" onclick="el('dlg').close()">Cancel</button>
+        <button id="cancelBtn" class="btn btn-text" type="button" onclick="el('dlg').close()">Cancel</button>
         <button class="btn btn-filled" type="submit">Save</button>
       </div>
     </div>
@@ -2473,26 +2473,60 @@ function render() {
   }
 }
 
+const billInputs = () => [el('name'), el('amount'), el('day')];
+let unlockInputsTimer = null;
+function unlockBillInputs() {
+  clearTimeout(unlockInputsTimer);
+  unlockInputsTimer = null;
+  for (const inp of billInputs()) inp.readOnly = false;
+}
+
+for (const inp of billInputs()) {
+  inp.addEventListener('pointerdown', unlockBillInputs, { passive: true });
+  inp.addEventListener('touchstart', unlockBillInputs, { passive: true });
+}
+
+el('dlg').addEventListener('close', () => {
+  unlockBillInputs();
+  el('name').removeAttribute('autofocus');
+  el('cancelBtn').removeAttribute('autofocus');
+  const active = document.activeElement;
+  if (active && typeof active.blur === 'function') active.blur();
+  if (window.Android && Android.hideKeyboard) Android.hideKeyboard();
+});
+
 function edit(id = null) {
   editing = id;
   const b = bills.find(x => x.id === id);
+  const nameInput = el('name');
+  const cancelBtn = el('cancelBtn');
   el('title').textContent = b ? 'Edit bill' : 'Add bill';
-  el('name').value = b?.name || '';
+  nameInput.value = b?.name || '';
   el('amount').value = b?.amount ?? '';
   el('day').value = b?.day || 5;
   el('delete').hidden = !b;
 
-  // A detail view should not summon Android's soft keyboard. The user can
-  // still tap any input to edit it. New bills intentionally focus the name.
+  // HTML dialog.showModal() auto-focuses the first focusable element (<input id="name">)
+  // before any post-showModal() focus() call runs, which pops up Android's keyboard.
+  // Switch autofocus BEFORE showModal() so existing bills never summon the keyboard.
+  clearTimeout(unlockInputsTimer);
   if (b) {
+    nameInput.removeAttribute('autofocus');
+    cancelBtn.setAttribute('autofocus', '');
+    for (const inp of billInputs()) inp.readOnly = true;
     const active = document.activeElement;
     if (active && typeof active.blur === 'function') active.blur();
+    if (window.Android && Android.hideKeyboard) Android.hideKeyboard();
     el('dlg').showModal();
-    const cancel = el('form').querySelector('button[onclick*="dlg.close"]');
-    if (cancel) cancel.focus({ preventScroll: true });
+    cancelBtn.focus({ preventScroll: true });
+    unlockInputsTimer = setTimeout(unlockBillInputs, 150);
   } else {
+    unlockBillInputs();
+    cancelBtn.removeAttribute('autofocus');
+    nameInput.setAttribute('autofocus', '');
     el('dlg').showModal();
-    requestAnimationFrame(() => el('name').focus({ preventScroll: true }));
+    nameInput.focus({ preventScroll: true });
+    if (window.Android && Android.showKeyboard) Android.showKeyboard();
   }
 }
 
