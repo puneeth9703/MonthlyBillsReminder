@@ -27,28 +27,52 @@ public class MainActivity extends Activity {
         // Android 15+ forces edge-to-edge for targetSdk 35. Reserve real system-bar
         // insets in the native container so WebView never draws under the clock,
         // camera cutout, gesture bar, or side cutouts in landscape.
+        final int topBarColor = 0xff3d1288;
+        final int navSurfaceColor = 0xfff1ecf8;
+        final int appSurfaceColor = 0xfffaf7fd;
         if (Build.VERSION.SDK_INT < 35) {
-            getWindow().setStatusBarColor(0xff17365d);
-            getWindow().setNavigationBarColor(Color.BLACK);
+            getWindow().setStatusBarColor(topBarColor);
+            getWindow().setNavigationBarColor(navSurfaceColor);
         }
-        getWindow().getDecorView().setSystemUiVisibility(0);
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().getDecorView().post(() -> {
+                android.view.WindowInsetsController ctrl = getWindow().getInsetsController();
+                if (ctrl != null) {
+                    ctrl.setSystemBarsAppearance(
+                        android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+                        android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                            | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+                }
+            });
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        }
         ReminderReceiver.createChannel(this);
         getSharedPreferences("data", MODE_PRIVATE).edit().putBoolean("enabled", true).apply();
         FrameLayout content = new FrameLayout(this);
-        content.setBackgroundColor(0xff17365d);
+        content.setBackgroundColor(navSurfaceColor);
+        View statusBg = new View(this);
+        statusBg.setBackgroundColor(topBarColor);
+        FrameLayout.LayoutParams statusLp = new FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, 0, android.view.Gravity.TOP);
+        content.addView(statusBg, statusLp);
         web = new WebView(this);
-        web.setBackgroundColor(0xfff4f6fa);
-        content.addView(web, new FrameLayout.LayoutParams(
+        web.setBackgroundColor(appSurfaceColor);
+        FrameLayout.LayoutParams webLp = new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT,
-            FrameLayout.LayoutParams.MATCH_PARENT));
+            FrameLayout.LayoutParams.MATCH_PARENT);
+        content.addView(web, webLp);
         setContentView(content);
-        // Padding on the container, not the WebView, keeps the viewport and
-        // fixed-position dialogs/drawers within the safe content rectangle.
+        // Safe-area margins keep the WebView viewport and fixed-position
+        // dialogs/drawers/bottom bar strictly inside the unobstructed rectangle.
         if (Build.VERSION.SDK_INT >= 30) {
             content.setOnApplyWindowInsetsListener((view, insets) -> {
                 android.graphics.Insets bars = insets.getInsets(
                     WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                statusLp.height = bars.top;
+                statusBg.setLayoutParams(statusLp);
+                webLp.setMargins(bars.left, bars.top, bars.right, bars.bottom);
+                web.setLayoutParams(webLp);
                 return insets;
             });
             content.requestApplyInsets();
@@ -145,5 +169,17 @@ public class MainActivity extends Activity {
             Toast.makeText(this, results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED
                 ? "BillSwipe notifications enabled" : "Enable BillSwipe notifications in Android Settings", Toast.LENGTH_LONG).show();
         }
+    }
+
+    @Override public void onBackPressed() {
+        if (web == null) {
+            super.onBackPressed();
+            return;
+        }
+        web.evaluateJavascript("window.__billswipeHandleBack ? window.__billswipeHandleBack() : false", value -> {
+            if (!"true".equals(value)) {
+                runOnUiThread(MainActivity.super::onBackPressed);
+            }
+        });
     }
 }
