@@ -124,6 +124,29 @@ public class MainActivity extends Activity {
             if (history == null) return;
             getSharedPreferences("data", MODE_PRIVATE).edit().putString("history", history).apply();
         }
+        @JavascriptInterface public void showKeyboard() {
+            runOnUiThread(() -> {
+                if (web == null) return;
+                web.requestFocus();
+                android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm != null) {
+                    imm.showSoftInput(web, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+                }
+            });
+        }
+        @JavascriptInterface public void hideKeyboard() {
+            runOnUiThread(() -> {
+                android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                View current = getCurrentFocus();
+                android.os.IBinder token = current != null ? current.getWindowToken()
+                    : (web != null ? web.getWindowToken() : null);
+                if (imm != null && token != null) {
+                    imm.hideSoftInputFromWindow(token, 0);
+                }
+            });
+        }
         @JavascriptInterface public void setReminderTime(int hour, int minute) {
             if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return;
             getSharedPreferences("data", MODE_PRIVATE).edit().putInt("reminder_hour", hour).putInt("reminder_minute", minute).apply();
